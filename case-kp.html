@@ -686,6 +686,37 @@ body{background:var(--paper)}
 .bd-body{display:grid;grid-template-columns:1fr 260px;gap:20px;padding:6px 6px 18px 104px;color:#D8D8DC;font-size:16px}
 .bd-out{background:rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;font-size:14px;color:#A8A8B0}.bd-out b{display:block;color:#FFFFFF;font-weight:500;font-size:16px;margin-top:2px}.bd-out a{display:inline-block;margin-top:6px;color:#8FA2FF;text-decoration:none}
 @media (max-width:720px){.board .brow{grid-template-columns:62px 1fr auto 24px}.bd .pl{width:22px;height:22px}.bd .st{display:none}.bd-body{grid-template-columns:1fr;padding:4px 4px 14px;font-size:15px}.board .brow.bh{display:none}}
+
+.prog{background:#FFFFFF!important;color:var(--ink)!important}
+.prog .sec-h p{color:var(--mut)!important}
+.pg-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:32px 0 24px}
+.pg-tools>span{font-size:15px;color:var(--mut);margin-right:6px}
+.tchip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:500;color:var(--ink)}
+.tchip img{width:20px;height:20px;object-fit:contain;border-radius:5px}
+.pg-list{display:flex;flex-direction:column}
+.pg{display:grid;grid-template-columns:150px 1fr 330px;gap:32px;padding:28px 0;border-top:1px solid rgba(14,14,16,.08);align-items:start}
+.pg-n b{display:block;font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.pg-n span{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
+.pg-free{display:inline-block!important;margin-top:10px!important;background:var(--sign);color:var(--ink)!important;font-size:13px!important;font-weight:500;padding:4px 10px;border-radius:999px}
+.pg-b h3{font-size:26px}
+.pg-b p{margin-top:10px;color:#3A3A40;max-width:520px}
+.pg-tc{margin-top:16px;display:flex;gap:6px;flex-wrap:wrap}
+.pg-o{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--paper);border-radius:20px;padding:16px}
+.pg-o img{width:64px;height:64px;object-fit:contain}
+.pg-star{width:64px;height:64px;display:grid;place-items:center;font-size:34px;color:var(--blue)}
+.pg-o span{display:block;font-size:13px;color:var(--mut)}
+.pg-o b{display:block;font-weight:500;font-size:17px;margin-top:2px;line-height:1.3}
+.pg-o a{display:inline-block;margin-top:6px;font-size:14px;font-weight:500;color:var(--blue);text-decoration:none}
+.final{display:grid!important;grid-template-columns:1fr 400px;gap:48px;align-items:center}
+.final p{color:rgba(255,255,255,.86)!important}
+.final .fin-note{margin-top:24px;font-size:15px;color:rgba(255,255,255,.86)!important}.fin-note b{font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.fin-set{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fin-set img{width:100%;aspect-ratio:1;object-fit:contain;background:rgba(255,255,255,.1);border-radius:24px;padding:14px;animation:m3d 6s ease-in-out infinite}
+.fin-set img:nth-child(2n){animation-delay:-2s}.fin-set img:nth-child(3n){animation-delay:-4s}
+.buyfin s,.buy .prs s{color:rgba(255,255,255,.6)!important}
+.midcta span{color:rgba(255,255,255,.86)!important}
+@media (max-width:1100px){.pg{grid-template-columns:110px 1fr}.pg-o{grid-column:2}.final{grid-template-columns:1fr}.fin-set{max-width:420px}}
+@media (max-width:720px){.pg{grid-template-columns:1fr;gap:14px;padding:22px 0}.pg-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pg-n b{font-size:32px}.pg-n span{margin:0}.pg-free{margin:0!important}.pg-o{grid-column:auto;grid-template-columns:52px 1fr}.pg-o img{width:52px;height:52px}.pg-b h3{font-size:21px}.pg-tools{margin:24px 0 8px}.fin-set{grid-template-columns:repeat(3,1fr);gap:6px}.fin-set img{border-radius:16px;padding:8px}}
 </style></head><body><header class="hdr"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2B4BFF"/><circle cx="11" cy="21" r="3.2" fill="#fff"/><path d="M14 18 22 10M15 10h7v7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Точка роста</a>
 <nav class="nav"><a href="/#results">Результат</a><a href="/#program">Программа</a><a href="/#author">Автор</a><a href="/#price">Цены</a><a href="/#faq">Вопросы</a></nav>
 <a class="btn b-blue" href="/#price">Купить билет<span class="hp"> · 5 900 ₽</span></a></div></header><main><div class="wrap">
