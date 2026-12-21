@@ -361,12 +361,104 @@ a.gcard:hover .gc-more{opacity:1;transform:translateX(4px)}
 .cs-buy .cs-cta{margin:0;flex-direction:column;align-items:stretch}
 .cs-buy .cs-b1{background:#FFFFFF;color:#0E0E10;justify-content:center}.cs-buy .cs-b2{color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.5);justify-content:center}
 .cs-more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.cs-more a{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,14,16,.06);text-decoration:none;color:#0E0E10;transition:transform .3s}
-.cs-more a:hover{transform:translateY(-4px)}.cs-more small{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#2B4BFF}.cs-more b{font-size:16px;line-height:1.3}
+.cs-more a{position:relative;overflow:hidden;min-height:150px;justify-content:flex-start;padding-top:104px!important;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(14,14,16,.06);text-decoration:none;color:#0E0E10;transition:transform .3s}
+.cs-more a:hover{transform:translateY(-4px)}.cs-more img{position:absolute;right:12px;top:12px;width:76px;max-height:80px;object-fit:contain;height:auto;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.cs-more a:hover img{transform:rotate(-8deg) scale(1.08)}.cs-more b{max-width:75%}.cs-more small{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#2B4BFF}.cs-more b{font-size:16px;line-height:1.3}
 .cs-foot{max-width:1360px;margin:0 auto;padding:24px var(--px) 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8A8A92}
 .cs-foot a{color:#8A8A92}
 @media (max-width:1000px){.cs-hero{grid-template-columns:1fr;gap:28px}.cs-why{grid-template-columns:1fr}.cs-steps{grid-template-columns:1fr 1fr;gap:24px}.cs-steps>div::after{display:none}.cs-two{grid-template-columns:1fr}.cs-buy{grid-template-columns:1fr}.cs-more{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.cs-eye>span:nth-child(2){display:none}.cs-eye{row-gap:4px}.cs-hero{padding:24px var(--px) 48px}.cs-h1{font-size:min(48px,calc((100vw - 40px)/8.2))}.cs-lead{font-size:17px}.cs-cta{flex-direction:column}.cs-btn{justify-content:center;width:100%}.cs-vis .gcard{min-height:360px}.cs-why>div,.cs-box{padding:22px 20px;border-radius:24px}.cs-box h3{font-size:32px}.cs-steps{grid-template-columns:1fr;gap:0}.cs-steps>div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px 0;box-shadow:0 -1px 0 rgba(14,14,16,.08)}.cs-steps>div::before{grid-row:1 / span 3;margin:0}.cs-steps i{justify-self:start}.cs-buy{padding:28px 20px;border-radius:28px}.cs-more{grid-template-columns:1fr 1fr}.cs-more a{padding:14px}.cs-more b{font-size:14px}.cs-mark{padding:18px 20px}}
+</style><style>
+.stage{position:relative;height:580px;border-radius:36px;background:#E6E9FA;overflow:visible}
+.stage::before{content:"";position:absolute;inset:0;border-radius:36px;background-image:radial-gradient(rgba(43,75,255,.18) 1px,transparent 1.2px);background-size:22px 22px;opacity:.6}
+.st-3d{position:absolute;z-index:4;width:150px;height:auto;right:-30px;top:-24px;animation:st3d 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes st3d{50%{transform:translateY(-14px) rotate(-4deg)}}
+.st-toast{position:absolute;z-index:4;left:-18px;bottom:40px;background:#0E0E10;color:#F2F1EC;border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;animation:sttoast 8s cubic-bezier(.2,.8,.2,1) infinite;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.st-toast i{width:22px;height:22px;border-radius:50%;background:#2B4BFF;display:grid;place-items:center;font-style:normal;font-size:12px}
+@keyframes sttoast{0%,55%{opacity:0;transform:translateY(16px) scale(.96)}62%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.win{position:absolute;inset:56px 44px 64px;background:#FFFFFF;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(14,14,16,.08);display:flex;flex-direction:column}
+.win-bar{flex:none;height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#F4F4F6;box-shadow:0 1px 0 rgba(14,14,16,.06);font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6E75}
+.win-bar i{width:9px;height:9px;border-radius:50%;background:#D8D8DE}.win-bar span{margin-left:10px;flex:1;background:#FFFFFF;border-radius:8px;padding:5px 10px}.win-bar b{color:#1FA35C;font-weight:500}
+.win-body{flex:1;position:relative;overflow:hidden}
+.phone{position:absolute;left:50%;top:50%;width:270px;height:520px;margin:-260px 0 0 -135px;border-radius:44px;background:#0E0E10;padding:10px;box-sizing:border-box}
+.ph-scr{width:100%;height:100%;border-radius:34px;background:#F2F2F7;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.ph-top{flex:none;height:76px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 10px;background:#FFFFFF;font-size:13px;box-shadow:0 1px 0 rgba(14,14,16,.06)}
+.ph-top b{font-size:15px}.ph-top small{color:#8A8A92;font-size:11px}
+/* assistant */
+.ch{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.ch-u{align-self:flex-end;max-width:76%;background:#2B4BFF;color:#FFFFFF;padding:10px 14px;border-radius:16px 16px 4px 16px;animation:fin 8s infinite both}
+.ch-a{align-self:flex-start;max-width:86%;display:flex;gap:10px;animation:fin 8s .9s infinite both}
+.ch-a .av{width:28px;height:28px;border-radius:50%;flex:none;background:#D97757;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.ch-a .bub{background:#F4F4F6;padding:10px 14px;border-radius:4px 16px 16px 16px}
+.ch-doc{align-self:flex-start;margin-left:38px;width:70%;background:#FFFFFF;border-radius:14px;box-shadow:0 0 0 1px rgba(14,14,16,.1);padding:14px;animation:fin 8s 2.2s infinite both}
+.ch-doc b{display:block;font-size:13px;margin-bottom:8px}.ch-doc p{margin:0;height:7px;border-radius:4px;background:#E4E6EF;margin-top:7px;transform-origin:left;animation:ln 8s 2.6s infinite both}
+.ch-doc p:nth-child(3){width:85%}.ch-doc p:nth-child(4){width:62%}
+.ch-tags{display:flex;gap:6px;margin-left:38px;animation:fin 8s 3.4s infinite both}.ch-tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:#EEF1FF;color:#2B4BFF;font-weight:600}
+@keyframes fin{0%{opacity:0;transform:translateY(10px)}6%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ln{0%{transform:scaleX(0)}12%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+/* landing */
+.lp{position:absolute;left:0;right:0;top:0;animation:lpscroll 10s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes lpscroll{0%,22%{transform:translateY(0)}38%,60%{transform:translateY(-300px)}76%,92%{transform:translateY(-560px)}100%{transform:translateY(0)}}
+.lp-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font-size:12px;color:#55555B}.lp-nav b{font-family:'Sofia Sans Extra Condensed',sans-serif;font-size:20px;color:#3B2416;text-transform:uppercase}
+.lp-hero{margin:0 16px;height:260px;border-radius:18px;background:linear-gradient(135deg,#3B2416,#7A4A2A 60%,#C98B5B);color:#FFF4E8;padding:24px;box-sizing:border-box;position:relative;overflow:hidden}
+.lp-hero h4{margin:0;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:56px;line-height:.85;text-transform:uppercase}
+.lp-hero p{margin:10px 0 0;font-size:13px;opacity:.85;max-width:200px}
+.lp-hero a{display:inline-block;margin-top:16px;background:#FFF4E8;color:#3B2416;font-size:12px;font-weight:700;padding:9px 14px;border-radius:999px}
+.lp-cup{position:absolute;right:-10px;bottom:-20px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E9C9A0,#8B5A35 55%,#3B2416 75%);box-shadow:0 0 0 14px rgba(255,244,232,.12)}
+.lp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 16px}
+.lp-row div{border-radius:14px;background:#F6EFE7;padding:12px;font-size:12px;color:#3B2416}.lp-row div i{display:block;height:64px;border-radius:10px;margin-bottom:8px;background:linear-gradient(135deg,#D9B28C,#8B5A35)}.lp-row b{display:block;margin-top:2px}
+.lp-cta{margin:14px 16px;border-radius:18px;background:#3B2416;color:#FFF4E8;padding:22px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-size:34px;font-weight:900;text-transform:uppercase;line-height:.9}
+.lp-map{margin:0 16px 20px;height:150px;border-radius:18px;background:repeating-linear-gradient(45deg,#EFE6DB 0 12px,#F6EFE7 12px 24px)}
+/* miniapp */
+.ma{padding:16px;display:flex;flex-direction:column;gap:12px}
+.ma-card{background:#FFFFFF;border-radius:20px;padding:16px}
+.ma-big{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:56px;line-height:.9;color:#2B4BFF}
+.ma-big span{display:inline-block;animation:macount 8s steps(1) infinite}
+.ma-cap{font-size:12px;color:#8A8A92}
+.ma-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.ma-grid i{aspect-ratio:1;border-radius:7px;background:#E7E7EE}
+.ma-grid i.on{background:#2B4BFF}
+.ma-grid i.nw{animation:manew 8s infinite}
+@keyframes manew{0%,45%{background:#E7E7EE;transform:scale(1)}50%{background:#2B4BFF;transform:scale(1.25)}56%,100%{background:#2B4BFF;transform:scale(1)}}
+.ma-btn{background:#2B4BFF;color:#FFFFFF;text-align:center;border-radius:14px;padding:14px;font-weight:700;font-size:14px;animation:mabtn 8s infinite}
+@keyframes mabtn{0%,40%{transform:scale(1)}45%{transform:scale(.95)}50%,100%{transform:scale(1)}}
+.ma-row{display:flex;justify-content:space-between;font-size:13px;background:#FFFFFF;border-radius:14px;padding:12px 14px}.ma-row b{color:#2B4BFF}
+/* behance */
+.be{padding:16px;display:flex;flex-direction:column;gap:12px}
+.be-cover{height:230px;border-radius:14px;background:#0E0E10;color:#F2F1EC;padding:20px;position:relative;overflow:hidden}
+.be-cover h4{margin:0;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:52px;line-height:.85;text-transform:uppercase;color:#8FA2FF}
+.be-cover small{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;opacity:.7}
+.be-cover i{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:40px;background:#2B4BFF;transform:rotate(18deg)}
+.be-meta{display:flex;align-items:center;gap:10px;font-size:13px}.be-meta .av{width:30px;height:30px;border-radius:50%;background:#2B4BFF}.be-meta b{display:block}.be-meta small{color:#8A8A92}
+.be-like{margin-left:auto;display:flex;align-items:center;gap:6px;background:#0057FF;color:#FFFFFF;border-radius:999px;padding:8px 14px;font-weight:700}
+.be-like span{display:inline-block;min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.be-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.be-thumbs div{height:90px;border-radius:10px;background:#E8EAF3}.be-thumbs div:nth-child(2){background:#2B4BFF}.be-thumbs div:nth-child(3){background:#FFD84D}
+.be-thumbs div{animation:fin 8s infinite both}.be-thumbs div:nth-child(2){animation-delay:.3s}.be-thumbs div:nth-child(3){animation-delay:.6s}
+/* kp */
+.kp{padding:26px 28px;font-size:13px}
+.kp h4{margin:0 0 4px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:34px;text-transform:uppercase;line-height:.95}
+.kp>small{color:#8A8A92;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.kp-r{display:flex;justify-content:space-between;padding:12px 0;box-shadow:0 -1px 0 rgba(14,14,16,.08);animation:fin 8s infinite both}
+.kp-r:nth-of-type(2){animation-delay:.4s}.kp-r:nth-of-type(3){animation-delay:.8s}.kp-r:nth-of-type(4){animation-delay:1.2s}
+.kp-r span:last-child{color:#55555B}
+.kp-t{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;animation:fin 8s 1.8s infinite both}
+.kp-t b{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:48px;color:#2B4BFF}
+.kp-pk{display:flex;gap:8px;margin-top:14px;animation:fin 8s 2.4s infinite both}.kp-pk span{flex:1;text-align:center;border-radius:12px;padding:10px 6px;background:#F4F4F6;font-weight:600}.kp-pk span.on{background:#0E0E10;color:#FFFFFF}
+.kp-st{position:absolute;right:30px;top:90px;width:104px;height:104px;border-radius:50%;border:3px solid #2B4BFF;box-shadow:inset 0 0 0 5px #FFFFFF,inset 0 0 0 7px #2B4BFF;color:#2B4BFF;display:grid;place-items:center;text-align:center;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:22px;line-height:.9;text-transform:uppercase;animation:kpst 8s infinite}
+@keyframes kpst{0%,50%{opacity:0;transform:rotate(4deg) scale(1.8)}56%{opacity:1;transform:rotate(-12deg) scale(.95)}60%,92%{opacity:1;transform:rotate(-12deg) scale(1)}100%{opacity:0;transform:rotate(-12deg)}}
+/* otklik */
+.tg{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45}
+.tg-post{background:#FFFFFF;border-radius:16px;padding:12px 14px}.tg-post small{display:block;color:#2B4BFF;font-weight:700;margin-bottom:4px}
+.tg-me{align-self:flex-end;max-width:84%;background:#E3E9FF;border-radius:16px 16px 4px 16px;padding:10px 12px;animation:fin 8s 1s infinite both}
+.tg-me a{display:block;margin-top:6px;color:#2B4BFF;font-weight:600}
+.tg-me em{display:block;text-align:right;font-style:normal;font-size:10px;color:#2B4BFF;margin-top:2px}
+.tg-typing{align-self:flex-start;background:#FFFFFF;border-radius:16px;padding:10px 14px;animation:tgt 8s infinite both}
+.tg-typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8A8A92;margin:0 2px;animation:dot 1s infinite}.tg-typing i:nth-child(2){animation-delay:.15s}.tg-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-3px);opacity:.4}}
+@keyframes tgt{0%,30%{opacity:0;height:0;padding:0 14px}34%,52%{opacity:1;height:auto;padding:10px 14px}56%,100%{opacity:0;height:0;padding:0 14px}}
+.tg-cl{align-self:flex-start;max-width:80%;background:#FFFFFF;border-radius:16px 16px 16px 4px;padding:10px 12px;animation:fin 8s 4.4s infinite both}
+@media (max-width:1000px){.stage{height:520px}}
+@media (max-width:720px){.stage{height:440px;border-radius:26px}.stage::before{border-radius:26px}.stage{margin-top:36px}.st-3d{width:92px;right:6px;top:-34px}.st-toast{left:12px;bottom:14px;font-size:12px;padding:10px 12px}.win{inset:40px 14px 44px}.phone{transform:scale(.8)}.lp-hero h4{font-size:44px}.kp-st{width:80px;height:80px;font-size:17px;right:14px;top:70px}.be-cover{height:180px}.be-cover h4{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
 </style></head><body><div style="font-family: 'Golos Text', system-ui, sans-serif; color: #0E0E10; background: #F2F1EC; -webkit-font-smoothing: antialiased; overflow-x: clip">
 <header class="hdr" style="max-width: 1360px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
 <a href="/#top" class="logo" aria-label="Точка роста — на главную"><svg class="lg-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E0E10"/><circle cx="10" cy="22" r="3.6" fill="#FFD84D"/><path d="M13.6 18.4 22.6 9.4M16.4 9.2h6.4v6.4" fill="none" stroke="#F2F1EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lg-word">Точка роста</span><span class="lg-tag">1-й день бесплатно</span></a>
@@ -386,14 +478,14 @@ a.gcard:hover .gc-more{opacity:1;transform:translateX(4px)}
 <div class="cs-chips rise"><span class="chip"><b style="color:#2B4BFF;margin-right:6px">●</b>День 06 из 7</span><span class="chip">1–1,5 часа</span><span class="chip">Проверяю лично</span></div>
 <div class="cs-cta rise"><a class="cs-btn cs-b1 btn" href="/#ticket">Сделаю так же →</a><a class="cs-btn cs-b2" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div>
 </div>
-<div class="cs-vis rise"><div class="gcard gc-dark"><div class="gc-top"><span class="gc-day">День 06</span><span class="gl-logo" style="background:#FFFFFF"><img src="img/ic/telegram.svg" alt="" width="18" height="18"></span></div><div class="gc-vis"><div class="v-msg"><div class="v-m out">Увидел, что ищете дизайнера. Собрал 2 варианта первого экрана — вот ссылка<i>✓✓</i></div><div class="v-m in">О, интересно. Давайте созвонимся?</div><div class="v-typing"><i></i><i></i><i></i></div></div></div><div class="gc-bot"><b>Отклик, на который отвечают</b><span>Пример. У тебя будет своя тема и стиль</span></div></div></div>
+<div class="cs-vis rise"><div class="stage"><img class="st-3d" src="img/3d/otklik.webp" alt=""><div class="phone"><div class="ph-scr"><div class="ph-top"><span style="color:#2B4BFF">‹ Назад</span><div style="text-align:center"><b>Заказы дизайна</b><br><small>12 480 участников</small></div><span style="width:40px"></span></div><div class="tg"><div class="tg-post"><small>Новый заказ</small>Ищу дизайнера: лендинг для салона красоты, бюджет 40–60 тыс., старт на этой неделе</div><div class="tg-me">Здравствуйте! Посмотрел ваш салон — собрал 2 варианта первого экрана под запись онлайн.<a>Смотреть варианты →</a><em>✓✓ 19:42</em></div><div class="tg-typing"><i></i><i></i><i></i></div><div class="tg-cl">Ого, быстро. Давайте созвонимся завтра?</div></div></div></div><div class="st-toast"><i>✓</i>Клиент ответил</div></div></div>
 </section>
 <section class="cs-sec"><div class="cs-k">Почему это продаёт тебя</div><div class="cs-why stg"><div class="rv"><b>50 откликов на заказ</b><p>Читают те, где есть решение задачи, а не «здравствуйте, я дизайнер».</p></div><div class="rv"><b>Доверие с первой строки</b><p>Ссылка на живой сайт и кейс снимает вопрос «а умеет ли он».</p></div><div class="rv"><b>20 — это уже система</b><p>Не одна попытка, после которой опускаются руки, а поток, который можно повторять.</p></div></div></section>
 <section class="cs-sec"><div class="cs-k">Как это делается за вечер</div><div class="cs-steps stg"><div class="rv"><b>Выбираешь заказы</b><p>Из ленты участников — свежие и под тебя</p><i>15 мин</i></div><div class="rv"><b>Шаблон под себя</b><p>Оффер, мини-решение, ссылка на работу</p><i>20 мин</i></div><div class="rv"><b>Отправляешь 20 откликов</b><p>Каждый с решением под задачу</p><i>45 мин</i></div><div class="rv"><b>Разбор ответов</b><p>В чате смотрим, что писать дальше</p><i>разбор</i></div></div></section>
 <section class="cs-sec"><div class="cs-two stg"><div class="rv cs-box cs-got"><h3>В конце вечера у тебя</h3><ul><li><span>✓</span>20 отправленных откликов</li><li><span>✓</span>Шаблон отклика, который работает дальше</li><li><span>✓</span>Понимание, что писать после ответа клиента</li></ul></div><div class="rv cs-box cs-can"><h3>Дальше <em>ты сможешь</em></h3><ul><li><span>→</span>Откликаться без страха — работа уже проверена</li><li><span>→</span>Делать это регулярно, а не раз в месяц</li><li><span>→</span>Доводить переписку до созвона</li></ul></div></div>
 <div class="cs-mark rv"><img src="img/mark.webp" alt="Марк Симонов"><p>«Такую работу я разбираю лично: что поправить, чтобы её было не стыдно показать клиенту.»<small>Марк Симонов · ведёт интенсив</small></p></div></section>
 <section class="cs-sec"><div class="cs-buy rv"><div><h2>Сделаешь так же<br>на дне 06</h2><p>Онлайн-интенсив для начинающих дизайнеров, 3–9 января. Каждый вечер — короткий урок, задача и мой разбор. Это одна из 7 вещей, которые будут у тебя к 9 января.</p><div class="cs-pr"><span>Экспресс <b>5 900 ₽</b><s>6 900 ₽</s></span><span>Бизнес-класс <b>14 900 ₽</b><s>19 900 ₽</s></span></div></div><div class="cs-cta"><a class="cs-btn cs-b1" href="/#ticket">Выбрать билет →</a><a class="cs-btn cs-b2" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div></div></section>
-<section class="cs-sec"><div class="cs-k">Следующая работа: <a href="/case-assistant" style="color:#2B4BFF;text-decoration:none">ИИ-ассистент для КП →</a></div><div class="cs-more"><a href="/case-assistant"><small>День 01</small><b>ИИ-ассистент для КП</b></a><a href="/case-landing"><small>День 02</small><b>Живой лендинг</b></a><a href="/case-miniapp"><small>День 03</small><b>Telegram Mini App</b></a><a href="/case-behance"><small>День 04</small><b>Кейс на Behance</b></a><a href="/case-kp"><small>День 05</small><b>Оффер, прайс и КП</b></a></div></section>
+<section class="cs-sec"><div class="cs-k">Следующая работа: <a href="/case-assistant" style="color:#2B4BFF;text-decoration:none">ИИ-ассистент для КП →</a></div><div class="cs-more"><a href="/case-assistant"><img src="img/3d/assistant.webp" alt=""><small>День 01</small><b>ИИ-ассистент для КП</b></a><a href="/case-landing"><img src="img/3d/landing.webp" alt=""><small>День 02</small><b>Живой лендинг</b></a><a href="/case-miniapp"><img src="img/3d/miniapp.webp" alt=""><small>День 03</small><b>Telegram Mini App</b></a><a href="/case-behance"><img src="img/3d/behance.webp" alt=""><small>День 04</small><b>Кейс на Behance</b></a><a href="/case-kp"><img src="img/3d/kp.webp" alt=""><small>День 05</small><b>Оффер, прайс и КП</b></a></div></section>
 <div class="cs-foot"><span>ИП Симонов Марк Сергеевич · ИНН 231805803889</span><span><a href="https://tochka.southdev.ru/offer.html">Оферта</a> · <a href="https://tochka.southdev.ru/privacy.html">Политика</a></span></div>
 </div><script>(function(){
 var d=document;
