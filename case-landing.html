@@ -42,13 +42,14 @@ p{margin:0;text-wrap:pretty}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em}
 .logo svg{width:32px;height:32px;flex:none}
 .nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.hp{font-weight:400;opacity:.85}
 .nav a{text-decoration:none;color:#3A3A40}.nav a:hover{color:var(--ink)}
 .hdr .btn{min-height:44px;padding:0 20px;font-size:15px;border-radius:12px}
 /* hero */
 .hero{margin-top:8px;background:var(--soft);border-radius:40px;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;min-height:640px}
 .hero-l{padding:64px 0 56px 56px;display:flex;flex-direction:column}
 .hero h1{margin-top:20px}
-.hero .lead{margin-top:24px;max-width:520px}
+.hero .lead{margin-top:24px;max-width:520px}.l-m{display:none}
 .hero-cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
 .facts{margin-top:auto;padding-top:48px;display:flex;gap:8px;flex-wrap:wrap}
 .hero-r{position:relative;padding:56px 0 0 24px}
@@ -213,7 +214,7 @@ p{margin:0;text-wrap:pretty}
  .sec-h{display:block;margin-bottom:28px}.sec-h p{margin-top:12px;font-size:16px}
  .card{padding:24px;border-radius:24px}
  .grid2,.grid3,.grid4{grid-template-columns:1fr;gap:8px}
- .hdr .wrap{height:60px;gap:12px}.logo{font-size:16px}.logo svg{width:28px;height:28px}
+ .hp{display:none}.hdr .wrap{height:60px;gap:12px}.logo{font-size:16px}.logo svg{width:28px;height:28px}
  .hdr .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
  .hero{border-radius:28px;margin-top:4px}.hero-l{padding:32px 20px 0}.hero h1{margin-top:16px}.hero .lead{margin-top:16px}
  .hero-cta{flex-direction:column;margin-top:28px;gap:8px}.hero-cta .btn{width:100%}
@@ -475,10 +476,28 @@ p{margin:0;text-wrap:pretty}
 @keyframes m3d{50%{transform:translateY(-8px) rotate(-4deg)}}
 .tiers{margin-top:8px}
 @media (max-width:1100px){.hero-tk{padding:72px 40px 48px}}
-@media (max-width:720px){.hero-tk{padding:56px 20px 28px}.sec-h .fit-st{display:none}.final .fp-stamp{width:76px;height:76px;right:16px;top:16px}.mini .m3d{width:80px;height:80px;margin-bottom:16px}.tiers{grid-template-columns:1fr}}
+@media (max-width:720px){.hero-tk{padding:44px 14px 16px}.l-d{display:none}.l-m{display:block}.hero .facts{display:none}.hero-l{padding:24px 20px 0!important}.hero h1{font-size:min(34px,calc((100vw - 40px)/10.6))!important;line-height:1.06!important;margin-top:12px!important}.hero .hero-cta{gap:8px!important}.hero .lead{font-size:16px!important;margin-top:12px!important}.hero .hero-cta{margin-top:20px!important}.hero .hero-cta .btn{min-height:50px}.htk-main{padding:14px 16px!important;gap:8px!important}.htk-city{font-size:38px!important}.htk-line{margin-bottom:14px!important;height:24px!important}.htk-grid b{font-size:13px!important;margin-top:3px!important}.htk-stub{padding:12px 0!important}.htk-seat b{font-size:26px!important}.htk-bc{height:56px!important}.hstamp{width:72px!important;height:72px!important;left:-6px!important;top:-30px!important}.sec-h .fit-st{display:none}.final .fp-stamp{width:76px;height:76px;right:16px;top:16px}.mini .m3d{width:80px;height:80px;margin-bottom:16px}.tiers{grid-template-columns:1fr}}
+.who{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:15px;color:#3A3A40;max-width:480px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;box-shadow:0 0 0 3px #FFFFFF}
+.hero .facts{padding-top:28px}
+.trust{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:28px 40px;border-radius:24px;background:var(--card)}
+.trust span{font-size:15px;color:var(--mut)}
+.trust b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#55555B}
+.midcta{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--ink);color:#FFFFFF;border-radius:24px;padding:28px 32px}
+.midcta b{display:block;font-size:24px;font-weight:500;letter-spacing:-.01em}.midcta span{display:block;margin-top:4px;font-size:15px;color:#A8A8B0}
+.midcta .hero-cta{margin:0}.midcta .b-line{background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.try{display:grid;grid-template-columns:1fr 320px;align-items:center;gap:32px;background:var(--soft);border-radius:40px;padding:64px}
+.try h2{margin-top:16px}.try .lead{margin-top:16px;max-width:600px}.try .hero-cta{margin-top:28px}
+.try img{width:280px;justify-self:center;animation:m3d 6s ease-in-out infinite}
+.payrow{margin-top:24px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.payrow span{padding:10px 16px;border-radius:999px;background:var(--card);font-size:15px;color:#3A3A40}.payrow a{color:var(--blue)}
+@media (max-width:720px){.who{display:none}.trust{padding:20px;gap:8px 18px;justify-content:flex-start}.trust span{width:100%}.trust b{font-size:17px}
+.midcta{padding:24px 20px;border-radius:24px}.midcta .hero-cta{width:100%}.midcta b{font-size:20px}
+.try{grid-template-columns:1fr;padding:32px 20px;border-radius:28px;gap:8px}.try img{width:140px;grid-row:1;justify-self:start}.try .hero-cta .btn{width:100%}
+.payrow{justify-content:flex-start}.payrow span{font-size:14px;padding:8px 12px}}
 </style></head><body><header class="hdr"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2B4BFF"/><circle cx="11" cy="21" r="3.2" fill="#fff"/><path d="M14 18 22 10M15 10h7v7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Точка роста</a>
 <nav class="nav"><a href="/#results">Результат</a><a href="/#program">Программа</a><a href="/#author">Автор</a><a href="/#price">Цены</a><a href="/#faq">Вопросы</a></nav>
-<a class="btn b-blue" href="/#price">Записаться</a></div></header><main><div class="wrap">
+<a class="btn b-blue" href="/#price">Записаться<span class="hp"> · 5 900 ₽</span></a></div></header><main><div class="wrap">
 <section class="c-hero"><div><a class="crumb" href="/#results">← Все результаты интенсива</a>
 <div class="c-ic"><img src="img/3d/landing.webp" alt=""><span>Результат вечера 2 из 7</span></div>
 <h1>Живой лендинг по ссылке за один вечер</h1><p class="lead">Берёшь бриф малого бизнеса, собираешь дизайн и с помощью Claude выкладываешь сайт в интернет. В портфолио — ссылка, которую клиент открывает с телефона, а не скриншот.</p>
