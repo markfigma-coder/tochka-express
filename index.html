@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Точка роста — новогодний экспресс: дизайн, Claude и вайбкодинг за 7 дней</title>
+<meta name="description" content="7 вечеров праздников — лендинг и Mini App в проде, кейс на Behance, ИИ-ассистент для КП и 20 откликов клиентам. Первый день бесплатно.">
+<meta property="og:title" content="Пока все спят — ты обгоняешь">
+<meta property="og:description" content="Новогодний экспресс «Точка роста»: 7 дней практики в дизайне, Claude и вайбкодинге. Первый день бесплатно.">
+<meta property="og:image" content="img/plane.webp">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F1EC}
+a{color:#2B4BFF}a:hover{color:#1A35D6}
+.btn{transition:transform .25s cubic-bezier(.25,.46,.45,.94),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.tk{transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.tk:hover{transform:rotate(-2deg) translateY(-6px)}
+.row{transition:background .2s}.row:hover{background:#1B1B20}
+@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(8px)}}
+.rise{animation:rise .8s cubic-bezier(.25,.46,.45,.94) both}
+@keyframes blink{50%{opacity:.25}}
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes fly{0%{offset-distance:0%;opacity:0}8%{opacity:1}70%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:1}}
+.plane{offset-path:path('M20 330 C 210 345, 170 40, 380 40');offset-rotate:0deg;animation:fly 7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.ticker{animation:run 38s linear infinite}
+.route{display:block}@media (max-width:1320px){.route{display:none}}
+.flap{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(#26262D 0 49%,#0E0E10 49% 51%,#1E1E24 51%)}
+.mcta{display:none}@media (max-width:720px){.mcta{display:flex}.nav{display:none!important}.bhead{display:none!important}.board{min-width:0!important}.brow{grid-template-columns:64px 1fr!important;gap:10px 16px!important;padding:22px 20px!important}.brow>span:nth-child(3),.brow>span:nth-child(4){grid-column:2}.phead{display:none!important}.prow{grid-template-columns:1fr!important;gap:8px!important;padding:22px 20px!important}.eq{grid-template-columns:1fr!important}.eqop{height:40px}.ftile{width:34px!important;height:48px!important;font-size:34px!important}}
+.gtile{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.gtile:hover{transform:translateY(-6px) rotate(-1deg)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.bob{animation:bob 5.5s ease-in-out infinite}
+.pop{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.pop:hover{transform:scale(1.1) rotate(-6deg)}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 25%}.par{animation:par linear both;animation-timeline:view()}}
+@keyframes rv{from{opacity:0;transform:translateY(64px) scale(.96);filter:blur(6px)}}
+@keyframes par{from{transform:translateY(90px) rotate(-10deg) scale(.9)}to{transform:translateY(-90px) rotate(12deg) scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.rise,.blink,.ticker,.bob,.rv,.par{animation:none}.pop{transition:none}.plane{animation:none;offset-distance:100%}.btn,.tk,.row{transition:none}}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head><body>
+<div style="font-family: 'Golos Text', system-ui, sans-serif; color: #0E0E10; background: #F2F1EC; -webkit-font-smoothing: antialiased; overflow: hidden">
+<header style="max-width: 1360px; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" style="color: #0E0E10; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.01em">Точка роста<span style="color: #2B4BFF">.</span></a>
+<nav class="nav" style="display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px">
+<a href="#board" style="color: #55555B; text-decoration: none">Программа</a>
+<a href="#mentor" style="color: #55555B; text-decoration: none">Кто ведёт</a>
+<a href="#ticket" style="color: #55555B; text-decoration: none">Билет</a>
+<a href="#faq" style="color: #55555B; text-decoration: none">Вопросы</a>
+</nav>
+<a class="btn" href="#ticket" style="background: #0E0E10; color: #F2F1EC; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Купить билет</a>
+</header>
+<section id="top" style="max-width: 1360px; margin: 0 auto; padding: 40px 32px 0; position: relative">
+<div class="route" aria-hidden="true" style="position: absolute; top: 120px; right: 32px; width: 400px; height: 380px">
+<svg width="400" height="380" viewBox="0 0 400 380" fill="none" style="position: absolute; inset: 0; overflow: visible">
+<path d="M20 330 C 210 345, 170 40, 380 40" stroke="#0E0E10" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle cx="380" cy="40" r="22" stroke="#2B4BFF" stroke-opacity=".25" stroke-width="1"/>
+<circle cx="380" cy="40" r="36" stroke="#2B4BFF" stroke-opacity=".12" stroke-width="1"/>
+<circle cx="20.0" cy="330.0" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="34.0" y="350.0" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">01</text><circle cx="99.1" cy="313.1" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="113.1" y="333.1" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">02</text><circle cx="155.9" cy="254.4" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="169.9" y="274.4" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">03</text><circle cx="196.6" cy="183.0" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="210.6" y="203.0" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">04</text><circle cx="239.8" cy="112.8" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="217.8" y="116.8" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">05</text><circle cx="300.8" cy="58.5" r="5" fill="#F2F1EC" stroke="#2B4BFF" stroke-width="2"/><text x="278.8" y="62.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E75" letter-spacing="1">06</text><circle cx="380.0" cy="40.0" r="9" fill="#2B4BFF" stroke="#2B4BFF" stroke-width="2"/>
+<text x="20" y="364" font-family="JetBrains Mono, monospace" font-size="12" fill="#0E0E10" letter-spacing="2">ДЕК · ТЫ СЕЙЧАС</text>
+<text x="400" y="104" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#2B4BFF" letter-spacing="2">ЯНВ · ВИТРИНА</text>
+</svg>
+<div class="plane" style="position: absolute; left: 0; top: 0; width: 140px; height: 98px; margin: -49px 0 0 -70px"><img class="bob" src="img/plane.webp" alt="" style="width: 140px; height: auto; display: block; filter: drop-shadow(0 18px 20px rgba(43,75,255,.25))"></div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55555B; padding-bottom: 16px; box-shadow: 0 1px 0 #0E0E10">
+<span>Рейс ТР-2027</span><span>Декабрь → Январь</span><span>7 дней практики</span><span><span class="blink" style="color: #2B4BFF">●</span> Посадка открыта</span>
+</div>
+<h1 class="rise" style="margin: 40px 0 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(88px, 15.5vw, 232px); line-height: .84; letter-spacing: -.01em">Пока все<br>спят — ты<br><span style="color: #2B4BFF">обгоняешь</span></h1>
+<div style="display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; margin-top: 48px; padding-bottom: 96px">
+<div class="rise" style="max-width: 520px; animation-delay: .12s">
+<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #2A2A2F; text-wrap: pretty">7 вечеров праздников — и у тебя витрина, которую не стыдно показать клиенту: лендинг и Mini App в проде, кейс на Behance, ИИ-ассистент для КП и 20 отправленных откликов. Пока остальные доедают оливье.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
+<a class="btn" href="#ticket" style="background: #2B4BFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 20px 32px; border-radius: 999px; min-height: 60px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px">Занять место
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="https://t.me/tochka_rosta_design_bot?start=free" style="color: #0E0E10; text-decoration: none; font-size: 17px; font-weight: 500; padding: 20px 24px; border-radius: 999px; min-height: 60px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 0 0 1px rgba(14,14,16,.2)">День 1 бесплатно</a>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; font-size: 14px; color: #55555B"><span>✓ Первый день бесплатно</span><span>✓ 14 дней на возврат</span><span>✓ Без лекций — сразу делаешь</span></div>
+</div>
+<a class="tk rise" href="#ticket" aria-label="Билет на экспресс" style="text-decoration: none; color: #FFFFFF; transform: rotate(-6deg); animation-delay: .24s; display: block; width: 460px; max-width: 100%; filter: drop-shadow(0 22px 26px rgba(43,75,255,.32)) drop-shadow(0 4px 6px rgba(14,14,16,.08))">
+<div style="display: flex; border-radius: 24px; background: #2B4BFF; -webkit-mask: radial-gradient(circle at calc(100% - 92px) 0, #0000 12px, #000 12.5px), radial-gradient(circle at calc(100% - 92px) 100%, #0000 12px, #000 12.5px); -webkit-mask-composite: source-in; mask: radial-gradient(circle at calc(100% - 92px) 0, #0000 12px, #000 12.5px) intersect, radial-gradient(circle at calc(100% - 92px) 100%, #0000 12px, #000 12.5px)">
+<div style="flex: 1; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 22px; min-width: 0">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .85"><span>Посадочный</span><span>ТР-2027</span></div>
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 56px; line-height: .9; text-transform: uppercase">
+<span>Дек</span><svg width="40" height="16" viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 8h38M31 1l7 7-7 7"/></svg><span>Янв</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase">
+<div><div style="opacity: .8">Дней</div><div style="font-size: 16px; margin-top: 6px">07</div></div>
+<div><div style="opacity: .8">Вещей</div><div style="font-size: 16px; margin-top: 6px">07</div></div>
+<div><div style="opacity: .8">Откликов</div><div style="font-size: 16px; margin-top: 6px">20</div></div>
+</div>
+</div>
+<div style="width: 92px; flex: none; border-left: 2px dashed rgba(255,255,255,.45); display: flex; align-items: center; justify-content: center; gap: 10px; position: relative">
+<svg width="30" height="150" viewBox="0 0 30 150" fill="#FFFFFF" aria-hidden="true"><rect x="0" y="0" width="30" height="2"/><rect x="0" y="4" width="30" height="3"/><rect x="0" y="8" width="30" height="1"/><rect x="0" y="10" width="30" height="2"/><rect x="0" y="13" width="30" height="1"/><rect x="0" y="15" width="30" height="1"/><rect x="0" y="19" width="30" height="3"/><rect x="0" y="23" width="30" height="1"/><rect x="0" y="25" width="30" height="3"/><rect x="0" y="29" width="30" height="1"/><rect x="0" y="32" width="30" height="1"/><rect x="0" y="36" width="30" height="1"/><rect x="0" y="39" width="30" height="1"/><rect x="0" y="42" width="30" height="2"/><rect x="0" y="47" width="30" height="1"/><rect x="0" y="49" width="30" height="2"/><rect x="0" y="53" width="30" height="1"/><rect x="0" y="56" width="30" height="2"/><rect x="0" y="59" width="30" height="1"/><rect x="0" y="61" width="30" height="1"/><rect x="0" y="65" width="30" height="3"/><rect x="0" y="70" width="30" height="3"/><rect x="0" y="76" width="30" height="2"/><rect x="0" y="80" width="30" height="1"/><rect x="0" y="83" width="30" height="1"/><rect x="0" y="85" width="30" height="2"/><rect x="0" y="90" width="30" height="2"/><rect x="0" y="95" width="30" height="2"/><rect x="0" y="98" width="30" height="1"/><rect x="0" y="102" width="30" height="1"/><rect x="0" y="105" width="30" height="1"/><rect x="0" y="109" width="30" height="3"/><rect x="0" y="113" width="30" height="1"/><rect x="0" y="116" width="30" height="2"/><rect x="0" y="120" width="30" height="3"/><rect x="0" y="126" width="30" height="1"/><rect x="0" y="128" width="30" height="2"/><rect x="0" y="133" width="30" height="1"/><rect x="0" y="135" width="30" height="2"/><rect x="0" y="140" width="30" height="2"/><rect x="0" y="145" width="30" height="2"/></svg>
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase">Место 01</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<div aria-hidden="true" style="background: #2B4BFF; color: #FFFFFF; overflow: hidden; padding: 18px 0">
+<div class="ticker" style="display: flex; width: max-content; white-space: nowrap; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase; letter-spacing: .01em">
+<span style="padding-right: 12px">Рейс ТР-2027 ✦ Декабрь → Январь ✦ Посадка открыта ✦ 7 дней практики ✦ 20 откликов ✦ Лендинг в проде ✦ Mini App ✦ ИИ-ассистент ✦ Рейс ТР-2027 ✦ Декабрь → Январь ✦ Посадка открыта ✦ 7 дней практики ✦ 20 откликов ✦ Лендинг в проде ✦ Mini App ✦ ИИ-ассистент ✦ </span><span style="padding-right: 12px">Рейс ТР-2027 ✦ Декабрь → Январь ✦ Посадка открыта ✦ 7 дней практики ✦ 20 откликов ✦ Лендинг в проде ✦ Mini App ✦ ИИ-ассистент ✦ Рейс ТР-2027 ✦ Декабрь → Январь ✦ Посадка открыта ✦ 7 дней практики ✦ 20 откликов ✦ Лендинг в проде ✦ Mini App ✦ ИИ-ассистент ✦ </span>
+</div>
+</div>
+<section id="pain" style="max-width: 1360px; margin: 0 auto; padding: 120px 32px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55555B; padding-bottom: 16px; box-shadow: 0 1px 0 #0E0E10">Табло прилёта · твой 2026</div>
+<h2 class="rv" style="margin: 48px 0 56px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Узнаёшь<br>свои рейсы?</h2>
+<div style="border-radius: 32px; background: #0E0E10; color: #F2F1EC; overflow: hidden">
+<div class="phead" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 32px; padding: 20px 32px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6E6E75"><span>Рейс</span><span>Статус</span><span>Причина</span></div>
+<div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">Первый заказ</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> Задержан</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Третий месяц «вот доделаю портфолио и начну». Январь, февраль, март.</span>
+</div><div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">Портфолио</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> Отменён</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Два учебных проекта и редизайн чужого приложения. Клиенту это ни о чём не говорит.</span>
+</div><div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">Отклики</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> Нет ответа</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Пишешь в чаты — тишина. Или «а сколько?», и человек пропадает.</span>
+</div><div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">«А сайт сделаете?»</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> Высадка</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Клиенту нужен живой сайт, а у тебя только макет в Фигме.</span>
+</div><div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">Твоя цена</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> Снижена</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Стыдно назвать больше пяти тысяч, потому что сам не понимаешь, за что берёшь.</span>
+</div><div class="rv prow" style="display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1.5fr); gap: 12px 32px; align-items: baseline; padding: 26px 32px; box-shadow: 0 -1px 0 rgba(242,241,236,.08)">
+<span style="font-size: 22px; font-weight: 600; letter-spacing: -.01em">Нейросети</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #F5C451"><span class="blink">●</span> На хвосте</span>
+<span style="font-size: 17px; line-height: 1.5; color: #B4B4BA">Каждую неделю новость, что ИИ заменит дизайнеров. И непонятно, с какой ты стороны.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 80px; margin-top: 64px; align-items: start">
+<p class="rv" style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.12; letter-spacing: -.03em; font-weight: 700; text-wrap: balance">Это не лень и не отсутствие таланта. Тебя учили рисовать, а платят <span style="color: #2B4BFF">за готовый результат</span>.</p>
+<p class="rv" style="margin: 0; font-size: 19px; line-height: 1.55; color: #2A2A2F; text-wrap: pretty">Курсы учат кнопкам и сеткам, а потом оставляют одного перед вопросом «где брать заказы». Клиент не покупает макет — он покупает работающую вещь, которую можно открыть по ссылке. За 7 вечеров чиним именно этот разрыв: ты делаешь, доводишь до прода и отправляешь людям, которым это нужно.</p>
+</div>
+</section>
+<section style="background: #0E0E10; color: #F2F1EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px 32px">
+<div class="rv" style="padding-top: 20px; box-shadow: 0 -1px 0 rgba(242,241,236,.25)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">Дней</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: clamp(120px, 14vw, 200px); line-height: .85; margin-top: 24px; font-variant-numeric: tabular-nums; color: #F2F1EC">7</div>
+<div style="margin-top: 28px; height: 56px; display: flex; align-items: flex-end; gap: 8px">
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: #F2F1EC"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+<span style="display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(242,241,236,.18)"></span>
+</div>
+<div style="font-size: 18px; line-height: 1.45; color: #C8C8CC; margin-top: 20px; max-width: 320px">По 1–1,5 часа. Успеваешь между семьёй и салютами.</div>
+</div>
+<div class="rv" style="padding-top: 20px; box-shadow: 0 -1px 0 rgba(242,241,236,.25)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">Готовых вещей</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: clamp(120px, 14vw, 200px); line-height: .85; margin-top: 24px; font-variant-numeric: tabular-nums; color: #F2F1EC">7</div>
+<div style="margin-top: 28px; height: 56px; display: flex; align-items: flex-end; gap: 6px">
+<span style="display: block; width: 22px; height: 16px; border-radius: 4px; background: rgba(242,241,236,0.20)"></span>
+<span style="display: block; width: 22px; height: 22px; border-radius: 4px; background: rgba(242,241,236,0.32)"></span>
+<span style="display: block; width: 22px; height: 28px; border-radius: 4px; background: rgba(242,241,236,0.44)"></span>
+<span style="display: block; width: 22px; height: 34px; border-radius: 4px; background: rgba(242,241,236,0.56)"></span>
+<span style="display: block; width: 22px; height: 40px; border-radius: 4px; background: rgba(242,241,236,0.68)"></span>
+<span style="display: block; width: 22px; height: 46px; border-radius: 4px; background: rgba(242,241,236,0.80)"></span>
+<span style="display: block; width: 22px; height: 52px; border-radius: 4px; background: rgba(242,241,236,0.92)"></span>
+</div>
+<div style="font-size: 18px; line-height: 1.45; color: #C8C8CC; margin-top: 20px; max-width: 320px">Каждый день заканчивается результатом, который можно показать.</div>
+</div>
+<div class="rv" style="padding-top: 20px; box-shadow: 0 -1px 0 rgba(242,241,236,.25)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">Откликов</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: clamp(120px, 14vw, 200px); line-height: .85; margin-top: 24px; font-variant-numeric: tabular-nums; color: #8FA2FF">20</div>
+<div style="margin-top: 28px; height: 56px; display: flex; align-items: flex-end; gap: 4px">
+<span style="display: block; width: 8px; height: 8px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 8px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 9px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 11px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 12px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 14px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 16px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 18px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 20px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 23px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 25px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 28px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 31px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 34px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 37px; border-radius: 2px; background: rgba(143,162,255,.35)"></span>
+<span style="display: block; width: 8px; height: 41px; border-radius: 2px; background: #8FA2FF"></span>
+<span style="display: block; width: 8px; height: 44px; border-radius: 2px; background: #8FA2FF"></span>
+<span style="display: block; width: 8px; height: 48px; border-radius: 2px; background: #8FA2FF"></span>
+<span style="display: block; width: 8px; height: 52px; border-radius: 2px; background: #8FA2FF"></span>
+<span style="display: block; width: 8px; height: 56px; border-radius: 2px; background: #8FA2FF"></span>
+</div>
+<div style="font-size: 18px; line-height: 1.45; color: #C8C8CC; margin-top: 20px; max-width: 320px">Реальным заказчикам, с новой витриной и оффером.</div>
+</div>
+</div>
+</section>
+<section style="background: #0E0E10; color: #F2F1EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0; padding-bottom: 16px; box-shadow: 0 1px 0 rgba(242,241,236,.2)">Почему это работает</div>
+<h2 class="rv" style="margin: 48px 0 56px; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 1000px; text-wrap: balance">Сайт сейчас соберёт любая нейронка. Продаёт тот, у кого <span style="color: #8FA2FF">есть вкус</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div class="rv" style="border-radius: 28px; padding: 32px; background: #17171C">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">Вайбкодер без дизайна</div>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #C8C8CC">Делает быстро, но все его сайты на одно лицо: фиолетовые градиенты и тот самый «ИИ-вид». Клиент узнаёт его за секунду и торгуется до копеек.</p>
+</div>
+<div class="rv" style="border-radius: 28px; padding: 32px; background: #17171C">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">Дизайнер без кода</div>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: #C8C8CC">Рисует красиво, но отдаёт макет и ждёт разработчика неделями. Продаёт картинку, а клиенту нужен работающий сайт.</p>
+</div>
+<div class="rv" style="border-radius: 28px; padding: 32px; background: #2B4BFF; color: #FFFFFF">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.8)">Ты после экспресса</div>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.5">Дизайн с насмотренностью плюс код с Claude. Сам доводишь проект до живой ссылки, продаёшь готовый результат и называешь цену выше, чем у тех и других.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="board" style="background: #0E0E10; color: #F2F1EC; padding-bottom: 120px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px">
+<h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Табло<br>вылета</h2>
+<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.55; color: #9A9AA0">Каждый день — урок на 5–7 минут и сразу задача. Теории ровно столько, сколько нужно, чтобы сделать вещь сегодня.</p>
+</div>
+<div class="rv" style="border-radius: 28px; background: #141418; box-shadow: 0 0 0 1px rgba(255,255,255,.07); overflow-x: auto">
+<div class="board" style="min-width: 760px">
+<div class="bhead" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; padding: 20px 32px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8A8A91; box-shadow: 0 1px 0 rgba(255,255,255,.07)">
+<span>День</span><span>Направление</span><span>Что делаешь</span><span>На выходе</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">1</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Свой Claude-сетап</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Настраиваешь проекты и инструкции так, чтобы Claude писал бриф, ТЗ, КП и ответы клиентам твоим голосом.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">ИИ-ассистент</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">2</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Лендинг за вечер</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Собираешь макет по принципу «один герой на экран» и вайбкодишь его с Claude до живой ссылки.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">Лендинг в проде</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">3</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Mini App или бот</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Тот же подход в Telegram: экран, кнопка, сохранение прогресса.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">Mini App</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">4</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">ИИ-визуал без слопа</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Генерируешь визуал по правилам света и ракурса, доводишь руками, собираешь кейс.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">Кейс на Behance</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">5</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Упаковка</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Профиль, оффер в одну строку и прайс, который не стыдно назвать вслух.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">Оффер и прайс</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #8FA2FF; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">6</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Охота на заказы</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Где искать и как писать отклик, который читают. Отправляешь 20 за день.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: #2B4BFF; color: #FFFFFF">20 откликов</span>
+</div>
+<div class="row brow" style="display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: 24px; align-items: center; padding: 24px 32px; box-shadow: 0 1px 0 rgba(255,255,255,.06)">
+<span style="display: flex; gap: 4px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; color: #F2F1EC; font-variant-numeric: tabular-nums"><span class="flap" style="width: 34px; height: 50px">0</span><span class="flap" style="width: 34px; height: 50px">7</span></span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2">Демо-день</span>
+<span style="font-size: 16px; line-height: 1.55; color: #A9A9AF">Показываешь всё, что собрал за неделю. Разбор от меня и чата.</span>
+<span style="justify-self: start; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: #D8D8DC">План на январь</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px">
+<h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Что соберёшь<br><span style="color: #2B4BFF">за неделю</span></h2>
+<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.55; color: #55555B">Так выглядят вещи, которые ты сделаешь сам. Это примеры-макеты: у тебя будут свои темы и свой стиль.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #FFFFFF; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="position: absolute; inset: 0; background: #F4F3EE; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 11px; line-height: 1.45"><div style="align-self: flex-end; background: #E6E4DC; padding: 8px 11px; border-radius: 12px; max-width: 75%">Напиши КП для кофейни, бюджет средний</div><div style="background: #fff; padding: 11px 12px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(14,14,16,.06)"><b>Готово.</b> Структура: задача клиента → что сделаю → сроки по дням → цена → следующий шаг. Тон — живой, от первого лица…</div><div style="margin-top: auto; display: flex; gap: 6px"><span style="background: #2B4BFF; color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 10px">Мой ассистент</span><span style="background: #E6E4DC; padding: 6px 10px; border-radius: 99px; font-size: 10px">Бриф</span><span style="background: #E6E4DC; padding: 6px 10px; border-radius: 99px; font-size: 10px">ТЗ</span></div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">ИИ-ассистент для КП</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 1</span></div>
+</div><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #1F2A1E; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="height: 22px; background: #EFEFEA; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5D4CE"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5D4CE"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D5D4CE"></span></div>
+<div style="padding: 22px 22px 0; background: #1F2A1E; height: 100%; color: #F4EBD9"><div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 44px; line-height: .9; text-transform: uppercase">Кофе<br>на углу</div><div style="font-size: 11px; opacity: .75; margin-top: 10px; max-width: 160px">Обжариваем сами. Заходите после 8:00</div><div style="margin-top: 14px; display: inline-block; background: #D9A55B; color: #1F2A1E; font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 99px">Меню</div><div style="position: absolute; right: 18px; bottom: 18px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8A5A2B, #3B2412)"></div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">Лендинг в проде</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 2</span></div>
+</div><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #E2E5F5; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: 150px; height: 300px; border-radius: 26px; background: #0E0E10; padding: 8px; box-sizing: border-box"><div style="width: 100%; height: 100%; border-radius: 19px; background: #F7F6F2; padding: 14px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 9px; color: #77777E">Привычки</div><div style="font-size: 16px; font-weight: 700">Серия 12 дней</div><div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px"><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #2B4BFF"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span><span style="aspect-ratio: 1; border-radius: 4px; background: #E2E1DA"></span></div><div style="margin-top: auto; background: #2B4BFF; color: #fff; font-size: 10px; font-weight: 600; text-align: center; padding: 9px; border-radius: 10px">Отметить день</div></div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">Telegram Mini App</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 3</span></div>
+</div><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #0E0E10; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="position: absolute; inset: 0; background: #0E0E10; color: #fff; padding: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .1em; opacity: .6; display: flex; justify-content: space-between"><span>КЕЙС</span><span>2027</span><span>UI · WEB</span></div><div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 52px; line-height: .85; margin-top: 18px; color: #8FA2FF; position: relative; z-index: 1">ФИТНЕС<br>СТУДИЯ</div><div style="position: absolute; right: -30px; bottom: -60px; width: 130px; height: 170px; border-radius: 18px; background: linear-gradient(160deg, #2B4BFF, #16236E); transform: rotate(-10deg)"></div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">Кейс на Behance</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 4</span></div>
+</div><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #EDE7DA; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="position: absolute; left: 50%; top: 22px; transform: translateX(-50%) rotate(-2deg); width: 190px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 14px 30px -10px rgba(14,14,16,.25); font-size: 9px; line-height: 1.5"><div style="font-weight: 700; font-size: 13px">Предложение</div><div style="color: #77777E; margin-top: 2px">Лендинг для кофейни</div><div style="margin-top: 10px; display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; border-bottom: 1px solid #EEE; padding-bottom: 4px"><span>Структура и тексты</span><span style="color: #77777E">2 дня</span></div><div style="display: flex; justify-content: space-between; border-bottom: 1px solid #EEE; padding-bottom: 4px"><span>Дизайн 1 экрана</span><span style="color: #77777E">1 день</span></div><div style="display: flex; justify-content: space-between; border-bottom: 1px solid #EEE; padding-bottom: 4px"><span>Вёрстка и запуск</span><span style="color: #77777E">2 дня</span></div></div><div style="margin-top: 10px; font-weight: 700; font-size: 12px">Итого: 45 000 ₽</div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">КП на одну страницу</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 5</span></div>
+</div><div class="rv gtile" style="border-radius: 28px; background: #E9E8E2; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 260px; border-radius: 18px; background: #DDE5EE; overflow: hidden; position: relative; box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 12px 30px -12px rgba(14,14,16,.18)"><div style="position: absolute; inset: 0; background: #DDE5EE; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 11px; line-height: 1.4"><div style="align-self: flex-end; max-width: 78%; background: #E1F7D5; padding: 9px 11px; border-radius: 14px 14px 4px 14px">Здравствуйте! Увидел, что ищете дизайнера для лендинга. Собрал 2 варианта первого экрана под вашу кофейню — вот ссылка</div><div style="align-self: flex-end; max-width: 60%; background: #E1F7D5; padding: 9px 11px; border-radius: 14px 14px 4px 14px">Срок — 5 дней, цена фиксированная</div><div style="align-self: flex-start; max-width: 60%; background: #fff; padding: 9px 11px; border-radius: 14px 14px 14px 4px">О, интересно. Давайте созвонимся?</div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px"><span style="font-size: 18px; font-weight: 600">Отклик, на который отвечают</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF; white-space: nowrap">День 6</span></div>
+</div></div>
+<div style="margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75; margin-right: 8px">Инструменты</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Claude</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Figma</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Telegram Mini Apps</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Behance</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">GitHub</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Vercel</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 500">Higgsfield</span></div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 32px">
+<div class="rv" style="border-radius: 32px; background: #2B4BFF; color: #FFFFFF; padding: 48px; display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap">
+<div style="max-width: 760px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .8">Промежуточная посадка</div>
+<p style="margin: 16px 0 0; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.12; letter-spacing: -.03em; font-weight: 700; text-wrap: balance">Всё это — не чужое портфолио. Это то, что будет лежать по твоим ссылкам к 11 января.</p></div>
+<a class="btn" href="#ticket" style="background: #FFFFFF; color: #0E0E10; text-decoration: none; font-weight: 600; font-size: 18px; padding: 20px 32px; border-radius: 999px; min-height: 60px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; flex: none">Хочу так же
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 32px">
+<h2 class="rv" style="margin: 0 0 64px; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; max-width: 900px; text-wrap: balance">Праздники можно проспать. А можно зайти в январь <span style="color: #2B4BFF">с витриной и откликами</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="rv" style="border-radius: 28px; padding: 40px; box-shadow: 0 0 0 1px rgba(14,14,16,.14)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">11 января без экспресса</div>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 20px; line-height: 1.4; color: #55555B">
+<span>Портфолио с одним учебным проектом</span><span>«С понедельника начну»</span><span>Ни одного отклика</span>
+</div>
+</div>
+<div class="rv" style="border-radius: 28px; padding: 40px; background: #0E0E10; color: #F2F1EC">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8FA2FF">11 января после экспресса</div>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 20px; line-height: 1.4">
+<span>Лендинг, Mini App и кейс по ссылкам</span><span>ИИ-ассистент пишет КП за тебя</span><span>20 откликов уже у клиентов</span>
+</div>
+</div>
+</div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75; padding-bottom: 16px; box-shadow: 0 1px 0 #0E0E10">Как держим темп</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px; margin-top: 40px">
+<div>
+<div class="bob" style="height: 180px; display: flex; align-items: flex-end; margin-bottom: 24px; animation-delay: -0.0s"><img class="pop" src="img/flame.webp" alt="" style="max-height: 180px; max-width: 200px; width: auto; height: auto; display: block; filter: drop-shadow(0 22px 22px rgba(43,75,255,.22))"></div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; line-height: .95">Стрики</div>
+<div style="font-size: 16px; line-height: 1.55; color: #55555B; margin-top: 14px">Серия дней без пропусков: одно действие в день — и цепочка растёт.</div>
+</div>
+<div>
+<div class="bob" style="height: 180px; display: flex; align-items: flex-end; margin-bottom: 24px; animation-delay: -1.3s"><img class="pop" src="img/podium.webp" alt="" style="max-height: 180px; max-width: 200px; width: auto; height: auto; display: block; filter: drop-shadow(0 22px 22px rgba(43,75,255,.22))"></div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; line-height: .95">Лидерборд</div>
+<div style="font-size: 16px; line-height: 1.55; color: #55555B; margin-top: 14px">Видно, кто сколько откликов отправил. Поиск заказов становится игрой.</div>
+</div>
+<div>
+<div class="bob" style="height: 180px; display: flex; align-items: flex-end; margin-bottom: 24px; animation-delay: -2.6s"><img class="pop" src="img/bolt.webp" alt="" style="max-height: 180px; max-width: 200px; width: auto; height: auto; display: block; filter: drop-shadow(0 22px 22px rgba(43,75,255,.22))"></div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; line-height: .95">Батл лендингов</div>
+<div style="font-size: 16px; line-height: 1.55; color: #55555B; margin-top: 14px">Один бриф, разные решения, чат голосует. Лучшие разбираю в эфире.</div>
+</div>
+<div>
+<div class="bob" style="height: 180px; display: flex; align-items: flex-end; margin-bottom: 24px; animation-delay: -3.9000000000000004s"><img class="pop" src="img/star.webp" alt="" style="max-height: 180px; max-width: 200px; width: auto; height: auto; display: block; filter: drop-shadow(0 22px 22px rgba(43,75,255,.22))"></div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; line-height: .95">Демо-день</div>
+<div style="font-size: 16px; line-height: 1.55; color: #55555B; margin-top: 14px">Финал недели: показываешь работы, получаешь разбор и план на январь.</div>
+</div>
+</div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px">
+<h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Ручная<br>кладь</h2>
+<div style="display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap"><p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.55; color: #55555B">Всё, что входит в билет сверх уроков. Остаётся у тебя после экспресса.</p><img class="bob pop" src="img/suitcase.webp" alt="" style="width: clamp(160px, 18vw, 240px); height: auto; display: block; --r: -4deg; filter: drop-shadow(0 26px 24px rgba(43,75,255,.22))"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div class="rv" style="border-radius: 24px; padding: 28px; box-shadow: 0 0 0 1px rgba(14,14,16,.14); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF">Бонус 01</span><span style="font-size: 22px; font-weight: 600; line-height: 1.25">Пак промптов для Claude</span><span style="font-size: 16px; line-height: 1.55; color: #55555B">Готовые инструкции: бриф, ТЗ, КП, ответы клиентам, ревью макета. Копируешь и работаешь.</span></div><div class="rv" style="border-radius: 24px; padding: 28px; box-shadow: 0 0 0 1px rgba(14,14,16,.14); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF">Бонус 02</span><span style="font-size: 22px; font-weight: 600; line-height: 1.25">Шаблоны продаж</span><span style="font-size: 16px; line-height: 1.55; color: #55555B">Отклик, который читают, КП на одну страницу, договор и акт. Всё, что я сам отправляю клиентам.</span></div><div class="rv" style="border-radius: 24px; padding: 28px; box-shadow: 0 0 0 1px rgba(14,14,16,.14); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF">Бонус 03</span><span style="font-size: 22px; font-weight: 600; line-height: 1.25">Лента заказов</span><span style="font-size: 16px; line-height: 1.55; color: #55555B">Подборка свежих заказов и брифов в канале участников — сразу есть куда откликаться.</span></div><div class="rv" style="border-radius: 24px; padding: 28px; box-shadow: 0 0 0 1px rgba(14,14,16,.14); display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #2B4BFF">Бонус 04</span><span style="font-size: 22px; font-weight: 600; line-height: 1.25">Разбор портфолио</span><span style="font-size: 16px; line-height: 1.55; color: #55555B">Смотрю твою витрину и говорю, что убрать, а что вынести на обложку.</span></div></div>
+</section>
+<section id="mentor" style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="position: relative">
+<div style="width: 100%; aspect-ratio: 4 / 5; border-radius: 28px; background: #2B4BFF; display: flex; align-items: center; justify-content: center; font-size: 14px"><img src="img/star.webp" alt="" class="bob" style="width: 58%; height: auto; filter: drop-shadow(0 30px 30px rgba(10,20,90,.35))"></div>
+<svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; right: -28px; bottom: 48px; transform: rotate(-14deg); color: #2B4BFF">
+<defs><path id="stampc" d="M84 84 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs>
+<circle cx="84" cy="84" r="80" fill="#F2F1EC" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="84" cy="84" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="2.2" fill="currentColor"><textPath href="#stampc">ПРОВЕРЕНО В ПРОДЕ · SOUTHDEV · ТОЧКА РОСТА · </textPath></text>
+<text x="84" y="80" text-anchor="middle" font-family="Sofia Sans Extra Condensed, sans-serif" font-weight="900" font-size="34" fill="currentColor">ТР</text>
+<text x="84" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="currentColor">2027</text>
+</svg>
+</div>
+<div style="padding-bottom: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Капитан рейса</div>
+<h2 class="rv" style="margin: 20px 0 28px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 9vw, 144px); line-height: .84">Марк<br>Симонов</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #2A2A2F; max-width: 540px; text-wrap: pretty">Senior Product Designer, основатель студии Southdev. Делал продукты для МегаФона, Yota, Честного знака и Райффайзенбанка. Веду проекты от идеи до запуска один — дизайн, код с ИИ, продажи. В экспрессе показываю тот стек, на котором работаю каждый день.</p>
+<div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap"><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 600">МегаФон</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 600">Yota</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 600">Честный знак</span><span style="padding: 10px 16px; border-radius: 999px; background: #E9E8E2; font-size: 15px; font-weight: 600">Райффайзенбанк</span></div>
+</div>
+</div>
+</section>
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<h2 class="rv" style="margin: 0 0 40px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Обычный курс<br><span style="color: #2B4BFF">vs экспресс</span></h2>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding-bottom: 14px; box-shadow: 0 1px 0 #0E0E10; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75"><span></span><span>Длинная программа</span><span style="color: #2B4BFF">Точка роста</span></div>
+<div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding: 22px 0; box-shadow: 0 1px 0 rgba(14,14,16,.12); align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Срок</span><span style="font-size: 19px; color: #6E6E75">9–10 месяцев</span><span style="font-size: 19px; font-weight: 600">7 дней</span></div><div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding: 22px 0; box-shadow: 0 1px 0 rgba(14,14,16,.12); align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Первые заказы</span><span style="font-size: 19px; color: #6E6E75">через 4+ месяца</span><span style="font-size: 19px; font-weight: 600">отклики на 6-й день</span></div><div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding: 22px 0; box-shadow: 0 1px 0 rgba(14,14,16,.12); align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Формат</span><span style="font-size: 19px; color: #6E6E75">лекции и домашки</span><span style="font-size: 19px; font-weight: 600">делаешь вещь каждый вечер</span></div><div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding: 22px 0; box-shadow: 0 1px 0 rgba(14,14,16,.12); align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Код</span><span style="font-size: 19px; color: #6E6E75">отдельная профессия</span><span style="font-size: 19px; font-weight: 600">Claude делает за тебя</span></div><div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; padding: 22px 0; box-shadow: 0 1px 0 rgba(14,14,16,.12); align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Цена</span><span style="font-size: 19px; color: #6E6E75">от 100 000 ₽</span><span style="font-size: 19px; font-weight: 600">3 900 ₽</span></div>
+</section>
+<section id="value" style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55555B; padding-bottom: 16px; box-shadow: 0 1px 0 #0E0E10">Формула, по которой ты решаешь, купить или нет</div>
+<h2 class="rv" style="margin: 48px 0 24px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Посчитай<br><span style="color: #2B4BFF">сам</span></h2>
+<p class="rv" style="margin: 0 0 48px; font-size: 19px; line-height: 1.55; color: #2A2A2F; max-width: 640px">Любое обучение стоит своих денег, когда результат большой, в него веришь, ждать недолго и делать не мучительно. Вот как это выглядит здесь.</p>
+<div class="eq" style="display: grid; grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); gap: 16px; align-items: stretch">
+<div class="rv" style="border-radius: 28px; padding: 28px; background: #FFFFFF; color: #0E0E10; box-shadow: 0 0 0 1px rgba(14,14,16,.06), 0 2px 4px rgba(14,14,16,.04)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #55555B">Результат</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .92; margin-top: 14px">Витрина + отклики</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #55555B">Лендинг и Mini App по живым ссылкам, кейс на Behance, ассистент для КП и 20 отправленных откликов. То, что можно показать клиенту завтра.</p></div>
+<div aria-hidden="true" class="eqop" style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 96px; line-height: 1; color: #2B4BFF; display: flex; align-items: center; justify-content: center">×</div>
+<div class="rv" style="border-radius: 28px; padding: 28px; background: #FFFFFF; color: #0E0E10; box-shadow: 0 0 0 1px rgba(14,14,16,.06), 0 2px 4px rgba(14,14,16,.04)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #55555B">Уверенность</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .92; margin-top: 14px">Делаешь при мне</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #55555B">Каждый вечер — готовая вещь и разбор. Показываю стек, на котором сам веду проекты для крупных компаний. Не зашло — 14 дней на возврат.</p></div>
+</div>
+<div aria-hidden="true" style="height: 3px; background: #0E0E10; border-radius: 2px; margin: 24px 0"></div>
+<div class="eq" style="display: grid; grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); gap: 16px; align-items: stretch">
+<div class="rv" style="border-radius: 28px; padding: 28px; background: #2B4BFF; color: #FFFFFF; box-shadow: 0 0 0 1px rgba(14,14,16,.06), 0 2px 4px rgba(14,14,16,.04)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.82)">Время до результата</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .92; margin-top: 14px">Первый вечер</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.82)">Первая готовая вещь — в день 1. Не через 9 месяцев, как в длинных программах, а сегодня вечером.</p></div>
+<div aria-hidden="true" class="eqop" style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 96px; line-height: 1; color: #2B4BFF; display: flex; align-items: center; justify-content: center">×</div>
+<div class="rv" style="border-radius: 28px; padding: 28px; background: #2B4BFF; color: #FFFFFF; box-shadow: 0 0 0 1px rgba(14,14,16,.06), 0 2px 4px rgba(14,14,16,.04)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.82)">Усилия</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .92; margin-top: 14px">1–1,5 часа</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.82)">Промпты, шаблоны КП и откликов уже готовы — не пишешь с нуля. Урок на 5–7 минут, остальное время делаешь.</p></div>
+</div>
+<p class="rv" style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #55555B">Большой результат сверху, маленькие время и усилия снизу. 3 900 ₽ — дешевле одного заказа на лендинг.</p>
+</section>
+<section id="fit" style="max-width: 1360px; margin: 0 auto; padding: 0 32px 120px">
+<h2 class="rv" style="margin: 0 0 48px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8vw, 128px); line-height: .88">Беру на борт<br><span style="color: #2B4BFF">не всех</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="rv" style="border-radius: 32px; padding: 36px; background: #0E0E10; color: #F2F1EC">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8FA2FF">Посадка разрешена</div>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0"><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(242,241,236,.12); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">✓</span><span>Ты уже рисуешь, но заказов нет или они случайные</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(242,241,236,.12); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">✓</span><span>Готов 7 вечеров подряд по часу сидеть и делать</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(242,241,236,.12); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">✓</span><span>Хочешь продавать готовый сайт, а не картинку</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(242,241,236,.12); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">✓</span><span>Ок с тем, что ИИ — твой инструмент, а не враг</span></li></ul></div>
+<div class="rv" style="border-radius: 32px; padding: 36px; background: #FFFFFF; color: #55555B; box-shadow: 0 0 0 1px rgba(14,14,16,.08)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #0E0E10">Лучше другим рейсом</div>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0"><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(14,14,16,.08); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">—</span><span>Ждёшь кнопку «деньги» без работы</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(14,14,16,.08); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">—</span><span>Хочешь послушать теорию и «потом как-нибудь»</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(14,14,16,.08); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">—</span><span>Не готов показать работу и получить честный разбор</span></li><li style="display: flex; gap: 14px; padding: 18px 0; box-shadow: 0 -1px 0 rgba(14,14,16,.08); font-size: 18px; line-height: 1.45"><span style="font-family: 'JetBrains Mono', monospace; flex: none; width: 20px">—</span><span>Уже стабильно на заказах — тебе нужен VIP, а не экспресс</span></li></ul></div>
+</div>
+<p class="rv" style="margin: 40px 0 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; max-width: 900px; text-wrap: balance">Узнал себя в левой колонке — дальше только билет.</p>
+</section>
+<section id="ticket" style="background: #2B4BFF; color: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 32px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 56px">
+<h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 10vw, 160px); line-height: .84">Один билет<br>на всю неделю</h2>
+<img class="par" src="img/ticket.webp" alt="" style="width: clamp(220px, 26vw, 380px); height: auto; display: block; filter: drop-shadow(0 34px 34px rgba(10,20,90,.4))">
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 32px; background: #F2F1EC; color: #0E0E10">
+<div style="flex: 999 1 520px; padding: clamp(28px, 4vw, 56px); min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75"><span>Пассажир: ты</span><span>Рейс ТР-2027</span><span>Класс: экспресс</span></div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>7 практических дней в Telegram Mini App</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Промпты и инструкции для Claude</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Шаблоны оффера, КП и отклика</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Чат, батл и лидерборд</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Демо-день с разбором работ</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; box-shadow: 0 1px 0 rgba(14,14,16,.1); font-size: 17px; line-height: 1.45">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4BFF" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Скидка на VIP «Точки роста»</div>
+</div>
+</div>
+<div style="flex: 1 1 300px; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; border-left: 2px dashed rgba(14,14,16,.2); position: relative">
+<span style="position: absolute; top: -16px; left: -17px; width: 32px; height: 32px; border-radius: 50%; background: #2B4BFF"></span>
+<span style="position: absolute; bottom: -16px; left: -17px; width: 32px; height: 32px; border-radius: 50%; background: #2B4BFF"></span>
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6E6E75">Билет</div>
+<div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 6vw, 104px); line-height: .9; margin-top: 12px; white-space: nowrap; font-variant-numeric: tabular-nums">3 900 ₽</div>
+<div style="font-size: 15px; color: #55555B; margin-top: 8px">все 7 дней, бонусы, чат и демо-день</div>
+<div style="margin-top: 24px; padding: 18px 20px; border-radius: 16px; background: #E6E5DF">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-weight: 600; font-size: 17px">Бизнес-класс</span><span style="font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums">9 900 ₽</span></div>
+<div style="font-size: 14px; line-height: 1.5; color: #55555B; margin-top: 6px">+ мой личный разбор всех твоих работ видео и созвон 30 минут по плану на январь</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><svg width="280" height="44" viewBox="0 0 280 44" fill="#0E0E10" aria-hidden="true"><rect x="0" y="0" width="3" height="44"/><rect x="5" y="0" width="1" height="44"/><rect x="7" y="0" width="3" height="44"/><rect x="11" y="0" width="1" height="44"/><rect x="14" y="0" width="1" height="44"/><rect x="17" y="0" width="3" height="44"/><rect x="23" y="0" width="3" height="44"/><rect x="27" y="0" width="1" height="44"/><rect x="31" y="0" width="3" height="44"/><rect x="36" y="0" width="1" height="44"/><rect x="40" y="0" width="2" height="44"/><rect x="45" y="0" width="2" height="44"/><rect x="50" y="0" width="1" height="44"/><rect x="53" y="0" width="1" height="44"/><rect x="56" y="0" width="1" height="44"/><rect x="59" y="0" width="1" height="44"/><rect x="61" y="0" width="3" height="44"/><rect x="66" y="0" width="2" height="44"/><rect x="70" y="0" width="1" height="44"/><rect x="73" y="0" width="3" height="44"/><rect x="78" y="0" width="2" height="44"/><rect x="82" y="0" width="1" height="44"/><rect x="86" y="0" width="3" height="44"/><rect x="92" y="0" width="3" height="44"/><rect x="98" y="0" width="1" height="44"/><rect x="102" y="0" width="3" height="44"/><rect x="106" y="0" width="1" height="44"/><rect x="108" y="0" width="1" height="44"/><rect x="112" y="0" width="1" height="44"/><rect x="114" y="0" width="2" height="44"/><rect x="117" y="0" width="1" height="44"/><rect x="119" y="0" width="1" height="44"/><rect x="121" y="0" width="2" height="44"/><rect x="124" y="0" width="1" height="44"/><rect x="127" y="0" width="3" height="44"/><rect x="132" y="0" width="2" height="44"/><rect x="136" y="0" width="2" height="44"/><rect x="141" y="0" width="1" height="44"/><rect x="143" y="0" width="3" height="44"/><rect x="149" y="0" width="3" height="44"/><rect x="155" y="0" width="2" height="44"/><rect x="158" y="0" width="1" height="44"/><rect x="160" y="0" width="2" height="44"/><rect x="164" y="0" width="3" height="44"/><rect x="169" y="0" width="1" height="44"/><rect x="172" y="0" width="2" height="44"/><rect x="176" y="0" width="1" height="44"/><rect x="179" y="0" width="1" height="44"/><rect x="182" y="0" width="2" height="44"/><rect x="186" y="0" width="2" height="44"/><rect x="190" y="0" width="2" height="44"/><rect x="194" y="0" width="1" height="44"/><rect x="197" y="0" width="3" height="44"/><rect x="202" y="0" width="1" height="44"/><rect x="206" y="0" width="2" height="44"/><rect x="209" y="0" width="1" height="44"/><rect x="212" y="0" width="3" height="44"/><rect x="217" y="0" width="1" height="44"/><rect x="220" y="0" width="3" height="44"/><rect x="225" y="0" width="2" height="44"/><rect x="228" y="0" width="1" height="44"/><rect x="230" y="0" width="1" height="44"/><rect x="234" y="0" width="1" height="44"/><rect x="237" y="0" width="1" height="44"/><rect x="241" y="0" width="1" height="44"/><rect x="245" y="0" width="2" height="44"/><rect x="248" y="0" width="1" height="44"/><rect x="252" y="0" width="1" height="44"/><rect x="256" y="0" width="1" height="44"/><rect x="260" y="0" width="2" height="44"/><rect x="263" y="0" width="3" height="44"/><rect x="269" y="0" width="3" height="44"/><rect x="273" y="0" width="1" height="44"/></svg>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; color: #6E6E75">ТР2027 · 0001 · ЭКСПРЕСС</span>
+</div>
+<a class="btn" href="#ticket" style="background: #0E0E10; color: #F2F1EC; text-decoration: none; font-weight: 600; font-size: 18px; padding: 20px 28px; border-radius: 999px; min-height: 60px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px">Купить билет
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+<div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center"><a href="https://t.me/tochka_rosta_design_bot?start=free" style="color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 999px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.6); min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Сначала попробовать день 1 бесплатно</a><span style="font-size: 14px; color: rgba(255,255,255,.85)">Оплата картой РФ или по СБП через Робокассу, чек придёт на почту</span></div>
+<p style="margin: 20px 0 0; font-size: 15px; color: #FFFFFF">Не зашло в первые 14 дней — верну деньги. Первый день можно пройти бесплатно в Telegram. Дату вылета объявлю в канале.</p>
+</div>
+</section>
+<section id="faq" style="max-width: 1360px; margin: 0 auto; padding: 120px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 80px">
+<h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 7vw, 112px); line-height: .88">Перед<br>вылетом</h2>
+<div style="min-width: 0">
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Зачем платить, если на YouTube всё есть?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">На YouTube есть уроки. Здесь — порядок действий на 7 дней, проверка твоих работ, шаблоны, которыми я сам продаю, и чат, где все делают одно и то же одновременно. Разница — в том, что к 11 января у тебя готовы вещи, а не просмотренные видео.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Я новичок. Потяну?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">Да, если готов уделять 1–1,5 часа в день. Каждый день — короткий урок и одна понятная задача.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Нужен платный Claude?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">На старт хватит бесплатного тарифа. Где подписка реально ускоряет, скажу прямо.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Гарантируете заказы?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">Нет. Даю навыки, витрину и рабочий процесс откликов. Ответы клиентов зависят от рынка и от тебя — но с готовой витриной шансов сильно больше, чем с пустым профилем.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Не успею за праздники?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">Уроки остаются у тебя, догонишь в своём темпе — просто без общего лидерборда.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Можно вернуть деньги?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">Да. Если в течение 14 дней понял, что не твоё, — напиши мне, верну.</div>
+</div>
+<div style="padding: 24px 0; box-shadow: 0 1px 0 rgba(14,14,16,.14)">
+<div style="font-size: 21px; font-weight: 600; line-height: 1.3">Чем отличается от VIP?</div>
+<div style="margin-top: 10px; font-size: 17px; line-height: 1.6; color: #55555B">Экспресс — интенсивный старт за неделю. VIP — помесячное сопровождение с разборами и новыми модулями. После экспресса будет скидка на первый месяц.</div>
+</div>
+</div>
+</section>
+<footer style="background: #0E0E10; color: #F2F1EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 96px 32px 32px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 72px; padding-bottom: 32px; box-shadow: 0 1px 0 rgba(242,241,236,.14)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9A9AA0">ТР-2027 · Дек → Янв · Статус</span>
+<span aria-label="Посадка" style="display: flex; gap: 4px; flex-wrap: wrap">
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">П</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">О</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">С</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">А</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">Д</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">К</span>
+<span class="flap ftile" style="width: 44px; height: 62px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; font-size: 46px; color: #8FA2FF">А</span>
+</span>
+</div>
+<p class="rv" style="margin: 0 0 56px; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; max-width: 920px; text-wrap: balance">11 января наступит в любом случае. Вопрос только в том, с чем ты в него прилетишь: <span style="color: #8FA2FF">с витриной и откликами</span> или с тем же «с понедельника».</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap"><div class="rv" style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(80px, 13vw, 200px); line-height: .82">Салаты<br><span style="color: #8FA2FF">подождут</span></div><img class="bob" src="img/salad.webp" alt="" style="width: clamp(140px, 16vw, 230px); height: auto; display: block; --r: 3deg; filter: drop-shadow(0 26px 30px rgba(143,162,255,.25))"></div>
+<a class="btn" href="#ticket" style="background: #2B4BFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 20px 32px; border-radius: 999px; min-height: 60px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px">Занять место
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div style="margin-top: 80px; padding-top: 20px; box-shadow: 0 -1px 0 rgba(242,241,236,.2); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9AA0">
+<span>Точка роста · Марк Симонов</span><span>Telegram @southdevdes</span>
+</div>
+</div>
+</footer>
+<div class="mcta" style="position: sticky; bottom: 0; z-index: 9; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(242,241,236,.92); backdrop-filter: blur(12px); box-shadow: 0 -1px 0 rgba(14,14,16,.1); gap: 8px">
+<a href="#ticket" style="flex: 1; background: #2B4BFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; min-height: 50px; border-radius: 999px; display: flex; align-items: center; justify-content: center">Купить билет</a>
+<a href="https://t.me/tochka_rosta_design_bot?start=free" style="flex: 1; color: #0E0E10; text-decoration: none; font-weight: 600; font-size: 16px; min-height: 50px; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px rgba(14,14,16,.2)">День 1 free</a>
+</div>
+</div>
+</body></html>
