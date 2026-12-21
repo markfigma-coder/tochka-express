@@ -265,6 +265,20 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 /* карусели: без появления у слайдов, привязка к сетке */
 .js .bag>.rv,.js .swipe>.rv{opacity:1;translate:none;transition:none}
 @media (max-width:720px){.swipe,.bag{scroll-padding-inline:var(--px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.swipe>*,.bag>*{scroll-snap-align:start!important}}
+@media (max-width:720px){
+.prow2{gap:0!important;padding:20px!important}
+.p-pain,.p-sol,.p-res{display:block!important;position:relative;padding:0 0 18px 26px!important;margin:0!important;background:none!important;border-radius:0!important}
+.p-res{padding-bottom:0!important}
+.p-pain::before,.p-sol::before,.p-res::before{position:static!important;display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;line-height:1.2}
+.p-pain::before{content:"Сейчас";color:#8A8A92}.p-sol::before{content:"На интенсиве";color:#2B4BFF}.p-res::before{content:"Результат";color:#2B4BFF}
+.p-pain,.p-sol{background:linear-gradient(#DCDEE8,#DCDEE8) 5px 16px/2px calc(100% - 12px) no-repeat!important}
+.p-pain::after,.p-sol::after,.p-res::after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.p-pain::after{border:2px solid #C4C4CC;background:#FFFFFF}.p-sol::after{border:2px solid #2B4BFF;background:#FFFFFF}.p-res::after{background:#2B4BFF}
+.p-x,.p-res>span{display:none!important}
+.p-pain{font-size:17px!important;font-weight:600;line-height:1.35;color:#0E0E10}
+.p-sol{font-size:16px!important;line-height:1.45;color:#2A2A2F}
+.p-res{font-size:17px!important;font-weight:700;line-height:1.3;color:#2B4BFF}
+}
 .lift{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)}.lift:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(14,14,16,.06)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:1080px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:720px){.g3{grid-template-columns:1fr}}
 .bag{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:16px}.bag>.bag-hero{grid-row:span 2}@media (max-width:1080px){.bag{grid-template-columns:repeat(2,minmax(0,1fr))}.bag>.bag-hero{grid-column:1/-1;grid-row:auto}}@media (max-width:720px){.bag{grid-template-columns:1fr}}
@@ -317,7 +331,7 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 <section id="pain" style="max-width: 1360px; margin: 0 auto; padding: var(--py) var(--px)">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 32px">
 <h2 class="rv" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 5.6vw, 88px); line-height: .9">Это для тебя,<br>если <span style="color: #2B4BFF">узнаёшь себя</span></h2>
-<p class="rv cap">Слева — что мешает сейчас. Справа — что сделаем на интенсиве и что у тебя будет на руках.</p>
+<p class="rv cap">Найди свою ситуацию: что мешает сейчас&nbsp;→ что делаем на интенсиве&nbsp;→ что будет у тебя на руках.</p>
 </div>
 <div class="phead2" aria-hidden="true"><span>Сейчас</span><span></span><span>На интенсиве</span><span>Результат</span></div>
 <div class="pboard2 stg"><div class="rv prow2"><div class="p-pain"><span class="p-x">✕</span>«Прокрастинирую и никак не доделаю портфолио»</div><div class="p-arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="p-sol">Каждый вечер — одна задача с дедлайном и моим разбором</div><div class="p-res"><span>✓</span>Кейс на Behance за 7 дней</div></div><div class="rv prow2"><div class="p-pain"><span class="p-x">✕</span>«В портфолио только учебные проекты»</div><div class="p-arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="p-sol">Делаешь реальные вещи под реальных клиентов</div><div class="p-res"><span>✓</span>Лендинг и Mini App по живым ссылкам</div></div><div class="rv prow2"><div class="p-pain"><span class="p-x">✕</span>«Умею только макеты, а клиенты просят сайт»</div><div class="p-arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="p-sol">Доводишь дизайн до живого сайта с Claude — без программиста</div><div class="p-res"><span>✓</span>Сдаёшь готовый сайт, а не картинку</div></div><div class="rv prow2"><div class="p-pain"><span class="p-x">✕</span>«Пишу в отклики — мне не отвечают»</div><div class="p-arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="p-sol">Шаблон отклика, который читают, и лента заказов</div><div class="p-res"><span>✓</span>20 откликов клиентам</div></div><div class="rv prow2"><div class="p-pain"><span class="p-x">✕</span>«Не понимаю, сколько брать за работу»</div><div class="p-arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="p-sol">Собираешь оффер в одну строку и прайс</div><div class="p-res"><span>✓</span>Цена, которую не стыдно назвать</div></div></div>
