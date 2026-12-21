@@ -495,6 +495,21 @@ p{margin:0;text-wrap:pretty}
 .midcta{padding:24px 20px;border-radius:24px}.midcta .hero-cta{width:100%}.midcta b{font-size:20px}
 .try{grid-template-columns:1fr;padding:32px 20px;border-radius:28px;gap:8px}.try img{width:140px;grid-row:1;justify-self:start}.try .hero-cta .btn{width:100%}
 .payrow{justify-content:flex-start}.payrow span{font-size:14px;padding:8px 12px}}
+main{padding-bottom:120px}
+.ftx{padding:0 0 16px}
+.ftx-in{background:var(--ink,#0E0E10);color:#FFFFFF;border-radius:40px;padding:64px 64px 28px;overflow:hidden}
+.ftx-top{display:grid;grid-template-columns:1.1fr 1.4fr;gap:48px}
+.ftx .logo{color:#FFFFFF;font-size:22px}.ftx .logo svg{width:40px;height:40px}
+.ftx-brand p{margin-top:20px;max-width:380px;color:rgba(255,255,255,.72);font-size:17px}
+.ftx-cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.b-ghost{color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.b-ghost:hover{box-shadow:inset 0 0 0 1px #FFFFFF}
+.ftx-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ftx-cols b{display:block;font-weight:500;font-size:15px;color:rgba(255,255,255,.55);margin-bottom:16px}
+.ftx-cols a{display:block;color:#FFFFFF;text-decoration:none;font-size:16px;padding:6px 0}.ftx-cols a:hover{color:#8FA2FF}
+.ftx-word{margin:56px 0 0;font-size:clamp(64px,13.4vw,188px);font-weight:500;letter-spacing:-.05em;line-height:.8;color:#FFFFFF;opacity:.07;white-space:nowrap;user-select:none}
+.ftx-bot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.55)}
+@media (max-width:1100px){.ftx-top{grid-template-columns:1fr}}
+@media (max-width:720px){main{padding-bottom:72px}.ftx{padding:0 0 calc(84px + env(safe-area-inset-bottom))}.ftx-in{border-radius:28px;padding:36px 20px 20px}.ftx-cta .btn{width:100%}.ftx-cols{grid-template-columns:1fr 1fr;gap:28px 16px}.ftx-cols>div:last-child{grid-column:1/-1}.ftx-word{margin-top:36px;font-size:15.5vw}}
 </style><style>
 :root{--paper:#F2F1EC;--board:#0E0E10;--cell:#1B1B20;--sign:#FFD84D}
 body{background:var(--paper)}
@@ -742,8 +757,15 @@ body{background:var(--paper)}
 <div class="hero-cta"><a class="btn b-white" href="/#price">Выбрать тариф</a><a class="btn b-line" href="https://t.me/tochka_rosta_design_bot?start=free">Первый вечер бесплатно</a></div></div></div></section>
 
 <section class="sec"><div class="sec-h rv"><h2>Другие результаты</h2><p><a href="/case-otklik" style="color:var(--blue);text-decoration:none">Следующий: Отклик, на который отвечают →</a></p></div><div class="grid3"><a class="card res rv" href="/case-assistant"><img src="img/3d/assistant.webp?v=3" alt="" loading="lazy"><small>Вечер 1</small><h3>ИИ-ассистент для КП</h3><p>Claude, который пишет бриф, ТЗ и КП твоим голосом за пару минут.</p><span class="more">Смотреть →</span></a><a class="card res rv" href="/case-landing"><img src="img/3d/landing.webp?v=3" alt="" loading="lazy"><small>Вечер 2</small><h3>Живой лендинг</h3><p>Сайт для малого бизнеса, который клиент открывает по ссылке с телефона.</p><span class="more">Смотреть →</span></a><a class="card res rv" href="/case-miniapp"><img src="img/3d/miniapp.webp?v=3" alt="" loading="lazy"><small>Вечер 3</small><h3>Telegram Mini App</h3><p>Приложение внутри Telegram — услуга, которую покупают дороже лендинга.</p><span class="more">Смотреть →</span></a></div></section>
-</div></main><footer class="ftr"><div class="wrap"><span>ИП Симонов Марк Сергеевич · ИНН 231805803889 · ОГРНИП 323237500350852</span>
-<nav><a href="mailto:work@southdev.ru">work@southdev.ru</a><a href="https://t.me/southdevdes">Telegram @southdevdes</a><a href="https://tochka.southdev.ru/offer.html">Оферта</a><a href="https://tochka.southdev.ru/privacy.html">Политика</a></nav></div></footer><div class="mcta"><a class="btn b-blue" href="/#price">Записаться</a><a class="btn b-line" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div><script>
+</div></main><footer class="ftx"><div class="wrap"><div class="ftx-in">
+<div class="ftx-top"><div class="ftx-brand"><a class="logo" href="/"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2B4BFF"/><circle cx="11" cy="21" r="3.2" fill="#fff"/><path d="M14 18 22 10M15 10h7v7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Точка роста</a><p>Онлайн-интенсив для дизайнеров. 7 вечеров, после которых у тебя есть витрина, цена и первые отклики.</p>
+<div class="ftx-cta"><a class="btn b-white" href="/#price">Купить билет за 5 900 ₽</a><a class="btn b-ghost" href="https://t.me/tochka_rosta_design_bot?start=free">Первый вечер бесплатно</a></div></div>
+<div class="ftx-cols"><div><b>Интенсив</b><a href="/#results">Результат</a><a href="/#program">Программа</a><a href="/#author">Кто ведёт</a><a href="/#price">Стоимость</a><a href="/#faq">Вопросы</a></div>
+<div><b>Связь</b><a href="https://t.me/southdevdes">Telegram @southdevdes</a><a href="mailto:work@southdev.ru">work@southdev.ru</a></div>
+<div><b>Документы</b><a href="https://tochka.southdev.ru/offer.html">Оферта</a><a href="https://tochka.southdev.ru/privacy.html">Политика конфиденциальности</a></div></div></div>
+<div class="ftx-word" aria-hidden="true">Точка роста</div>
+<div class="ftx-bot"><span>ИП Симонов Марк Сергеевич · ИНН 231805803889 · ОГРНИП 323237500350852</span><span>3–9 января 2027 · онлайн</span></div>
+</div></div></footer><div class="mcta"><a class="btn b-blue" href="/#price">Записаться</a><a class="btn b-line" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div><script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var m=document.querySelector('.mcta'),h=document.querySelector('.hero,.c-hero,.a-hero'),p=document.getElementById('price');
