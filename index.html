@@ -211,7 +211,7 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 .pnl>div{padding-left:calc(var(--px) - var(--pm))!important;padding-right:calc(var(--px) - var(--pm))!important}
 .pnl-t{border-radius:48px 48px 0 0}.pnl-b{border-radius:0 0 48px 48px}.pnl-f{margin-bottom:12px}
 .tkr{margin:0 12px;border-radius:24px}
-@media (max-width:720px){.pnl{--pm:8px;margin-left:8px;margin-right:8px;border-radius:28px}.pnl-t{border-radius:28px 28px 0 0}.pnl-b{border-radius:0 0 28px 28px}.pnl-f{margin-bottom:8px}.tkr{margin:0 8px;border-radius:18px}}
+@media (max-width:720px){.pnl{--pm:0px;margin-left:0;margin-right:0;border-radius:28px}.pnl-t{border-radius:28px 28px 0 0}.pnl-b{border-radius:0 0 28px 28px}.pnl-f{margin-bottom:0}.tkr{margin:0 8px;border-radius:18px}}
 .htk{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .htk-sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.22),transparent 55%);opacity:var(--so,0);transition:opacity .4s}
 .htk-bc{display:block;width:44px;height:84px;background:repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px,#fff 9px 10px,transparent 10px 13px);opacity:.92}
@@ -236,6 +236,11 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 @media (max-width:720px){.fit-head{min-height:72px}.fit-st{width:74px;height:74px}.fit-st.st-r{width:96px;height:62px}.hstamp{width:70px;height:70px;left:-8px;top:-30px}.fp-stamp{width:86px;height:86px}}
 .cap{margin:0;flex:0 0 380px;width:380px;font-size:17px;line-height:1.5;color:#55555B;text-wrap:pretty}@media (max-width:720px){.cap{flex:1 1 100%;width:auto;font-size:16px}}
 @media (max-width:720px){.hdr{flex-wrap:nowrap!important;gap:12px!important}.hdr .btn{padding:10px 16px!important;font-size:14px!important;min-height:40px!important;white-space:nowrap}.lg-word{font-size:21px}}
+@media (max-width:720px){
+.rv[style*="border-radius"][style*="padding: 32px"],.rv[style*="border-radius"][style*="padding: 36px"],.band,.pj-me,.tier,.bag-hero,.gcard{padding-left:20px!important;padding-right:20px!important}
+.prow2{padding-left:20px!important;padding-right:20px!important}.brow2{padding-left:20px!important;padding-right:20px!important}.tnotch{display:none!important}
+.hleft>div:last-child{justify-content:flex-start!important;text-align:left!important}
+}
 .lift{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)}.lift:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(14,14,16,.06)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:1080px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:720px){.g3{grid-template-columns:1fr}}
 .bag{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:16px}.bag>.bag-hero{grid-row:span 2}@media (max-width:1080px){.bag{grid-template-columns:repeat(2,minmax(0,1fr))}.bag>.bag-hero{grid-column:1/-1;grid-row:auto}}@media (max-width:720px){.bag{grid-template-columns:1fr}}
@@ -465,7 +470,7 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 </div>
 <div class="tiers stg">
 <div class="rv tier" style="position: relative; border-radius: 28px; background: #F2F1EC; color: #0E0E10; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<span aria-hidden="true" style="position: absolute; left: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #2B4BFF"></span>
+<span class="tnotch" aria-hidden="true" style="position: absolute; left: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #2B4BFF"></span>
 <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6E6E75"><span>Класс: эконом</span><span>Место 01</span></div>
 <div><div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: .9">Билет</div>
 <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; flex-wrap: wrap"><span style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 6vw, 88px); line-height: .85; font-variant-numeric: tabular-nums">3 900 ₽</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #2B4BFF">≈ 557 ₽ за вечер</span></div></div>
@@ -473,7 +478,7 @@ a{color:#2B4BFF}a:hover{color:#1A35D6}
 <a class="btn" href="https://t.me/southdevdes" style="margin-top: auto; background: #0E0E10; color: #F2F1EC; text-decoration: none; font-weight: 600; font-size: 18px; padding: 18px 28px; border-radius: 999px; min-height: 58px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px">Купить билет <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <div class="rv tier vip" style="position: relative; border-radius: 28px; color: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<span aria-hidden="true" style="position: absolute; right: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #2B4BFF"></span>
+<span class="tnotch" aria-hidden="true" style="position: absolute; right: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #2B4BFF"></span>
 <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8FA2FF"><span>Класс: бизнес</span><span class="vipbadge" style="background: #FFD84D; color: #0E0E10; padding: 6px 10px; border-radius: 999px; letter-spacing: .1em; font-weight: 500">VIP · максимум</span></div>
 <div><div style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: .9">Бизнес-класс</div>
 <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px; flex-wrap: wrap"><span style="font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 6vw, 88px); line-height: .85; font-variant-numeric: tabular-nums">9 900 ₽</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #8FA2FF">личная работа со мной</span></div></div>
