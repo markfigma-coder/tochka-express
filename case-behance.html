@@ -550,7 +550,7 @@ body{background:var(--paper)}
 .board-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 6px 0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A7A84}
 /* trust */
 .trust{background:transparent;padding:22px 0;border-radius:0;box-shadow:0 -1px 0 rgba(14,14,16,.1),0 1px 0 rgba(14,14,16,.1)}
-.trust span{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.trust span{font-size:15px;color:var(--mut)}
 /* бирки багажа */
 .tag{position:relative;background:#FFFFFF;border-radius:28px;padding:32px}
 .tag::before{display:none;content:"";position:absolute;left:18px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px rgba(14,14,16,.15)}
@@ -732,6 +732,53 @@ body{background:var(--paper)}
 .midcta span{color:rgba(255,255,255,.86)!important}
 @media (max-width:1100px){.pg{grid-template-columns:110px 1fr}.pg-o{grid-column:2}.final{grid-template-columns:1fr}.fin-set{max-width:420px}}
 @media (max-width:720px){.pg{grid-template-columns:1fr;gap:14px;padding:22px 0}.pg-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pg-n b{font-size:32px}.pg-n span{margin:0}.pg-free{margin:0!important}.pg-o{grid-column:auto;grid-template-columns:52px 1fr}.pg-o img{width:52px;height:52px}.pg-b h3{font-size:21px}.pg-tools{margin:24px 0 8px}.fin-set{grid-template-columns:repeat(3,1fr);gap:6px}.fin-set img{border-radius:16px;padding:8px}}
+
+/* билет: вход и детали */
+.js .htk{animation:tkin 1.1s cubic-bezier(.2,1.2,.3,1) .15s both}
+@keyframes tkin{from{opacity:0;translate:40px 60px;rotate:8deg;scale:.9}}
+.htk-in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.htk-holo{background:linear-gradient(105deg,transparent 28%,rgba(255,255,255,.28) 40%,rgba(143,162,255,.35) 46%,rgba(255,216,77,.3) 52%,rgba(255,157,176,.25) 58%,transparent 70%)!important}
+.htk-cap{max-width:170px!important}
+.htk-stub{transition:transform .5s cubic-bezier(.2,1.4,.4,1);transform-origin:0 100%}
+.htk:hover .htk-stub{transform:rotate(4deg) translateX(6px)}
+.htk-plane{filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.hstamp{left:-10px!important;top:-64px!important;--rot:-12deg!important;width:92px!important;height:92px!important}
+/* новогодний Клод */
+.cl{position:absolute;z-index:5;right:190px;top:-84px;width:80px;height:60px;rotate:-5deg}
+.cl-svg{width:100%;height:100%;display:block;overflow:visible}
+.cl-hop{animation:clhop .5s steps(1) infinite}
+@keyframes clhop{50%{transform:translateY(-1px)}}
+.cl-lb{opacity:0;animation:cll .5s steps(1) infinite}.cl-la{animation:cll .5s steps(1) infinite reverse}
+@keyframes cll{50%{opacity:1}}
+.cl-la{animation-name:cla}@keyframes cla{50%{opacity:0}}
+.cl-eye{animation:cleye 4s steps(1) infinite}@keyframes cleye{94%{opacity:0}}
+.cl-coins{position:absolute;inset:0;pointer-events:none}
+.cl-coin{position:absolute;left:44%;top:-6px;width:15px;height:15px;animation:clc .9s cubic-bezier(.3,1.4,.6,1) forwards}
+.cl-coin svg,.cl-cnt svg{width:100%;height:100%;display:block}
+@keyframes clc{0%{opacity:0;transform:translate(0,10px) scale(.6)}25%{opacity:1;transform:translate(0,-26px) scale(1)}60%{opacity:1;transform:translate(var(--dx),-34px) scale(.9)}100%{opacity:0;transform:translate(var(--dx),-14px) scale(.5)}}
+.cl-cnt{position:absolute;z-index:3;right:96px;top:-50px;rotate:-5deg;display:flex;align-items:center;gap:6px;background:#FFFFFF;border-radius:999px;padding:5px 10px 5px 6px;box-shadow:0 0 0 1px rgba(14,14,16,.08),0 6px 14px -8px rgba(14,14,16,.3);font-size:13px;font-weight:600;color:#0E0E10;font-variant-numeric:tabular-nums}
+.cl-cnt svg{width:16px;height:16px}
+.cl-cnt.bump{animation:bump .3s}@keyframes bump{50%{scale:1.15}}
+@media (max-width:720px){.cl{width:56px;height:42px;right:120px;top:-56px}.cl-cnt{right:40px;top:-38px;font-size:11px;padding:4px 8px 4px 5px}.cl-cnt svg{width:13px;height:13px}.hstamp{width:62px!important;height:62px!important;left:-4px!important;top:-40px!important}}
+@media (prefers-reduced-motion:reduce){.js .htk{animation:none}.cl-hop,.cl-la,.cl-lb{animation:none}}
+</style><style>
+.trust span,.res small,.bon .n{font-family:'Golos Text',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.hdr{position:sticky;top:0;z-index:40;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:12px var(--px) 0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.hdr.hide{transform:translateY(-110%)}
+.hdr .wrap{max-width:var(--w);height:64px!important;padding:0 8px 0 18px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 0 0 1px rgba(14,14,16,.06),0 10px 30px -18px rgba(14,14,16,.35)}
+.hdr .nav{gap:4px}.hdr .nav a{padding:8px 14px;border-radius:999px;transition:background .2s}.hdr .nav a:hover{background:rgba(14,14,16,.05)}
+.hdr .btn{border-radius:999px!important;min-height:48px!important}
+.ftx-top,.ftx-bot{position:relative;z-index:1}
+.ftx-in{padding-bottom:0!important}
+.ftx-bot{margin-top:56px}
+.ftx-wm{position:relative;margin:36px -64px 0;padding:0 40px;height:clamp(90px,12vw,170px);overflow:hidden}
+.ftx-wm span{display:block;font-size:clamp(64px,13vw,190px);font-weight:500;letter-spacing:-.055em;line-height:.9;white-space:nowrap;background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,.35) 75%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.cl-walk{right:auto!important;left:0;top:-2px!important;width:56px!important;height:42px!important;rotate:0deg!important;z-index:2;animation:clwalk 22s linear infinite}
+@keyframes clwalk{0%{transform:translateX(40px)}48%{transform:translateX(calc(100vw - 200px))}50%{transform:translateX(calc(100vw - 200px)) scaleX(-1)}98%{transform:translateX(40px) scaleX(-1)}100%{transform:translateX(40px)}}
+.ftx-in{position:relative}
+.totop{position:fixed;right:24px;bottom:24px;z-index:35;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;color:#0E0E10;box-shadow:0 0 0 1px rgba(14,14,16,.08),0 10px 24px -12px rgba(14,14,16,.4);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,1.3,.4,1),background .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--blue);color:#FFFFFF}
+@media (max-width:720px){.hdr{padding:8px 12px 0}.hdr .wrap{height:56px!important;padding:0 6px 0 14px}.hdr .btn{min-height:44px!important}.ftx-wm{margin:28px -20px 0;padding:0 16px;height:22vw}.ftx-wm span{font-size:14.5vw}.ftx-bot{margin-top:36px}.totop{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:46px;height:46px}.cl-walk{width:42px!important;height:32px!important}}
 </style></head><body><header class="hdr"><div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2B4BFF"/><circle cx="11" cy="21" r="3.2" fill="#fff"/><path d="M14 18 22 10M15 10h7v7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Точка роста</a>
 <nav class="nav"><a href="/#results">Результат</a><a href="/#program">Программа</a><a href="/#author">Автор</a><a href="/#price">Цены</a><a href="/#faq">Вопросы</a></nav>
 <a class="btn b-blue" href="/#price">Купить билет<span class="hp"> · 5 900 ₽</span></a></div></header><main><div class="wrap">
@@ -762,10 +809,10 @@ body{background:var(--paper)}
 <div class="ftx-cta"><a class="btn b-white" href="/#price">Купить билет за 5 900 ₽</a><a class="btn b-ghost" href="https://t.me/tochka_rosta_design_bot?start=free">Первый вечер бесплатно</a></div></div>
 <div class="ftx-cols"><div><b>Интенсив</b><a href="/#results">Результат</a><a href="/#program">Программа</a><a href="/#author">Кто ведёт</a><a href="/#price">Стоимость</a><a href="/#faq">Вопросы</a></div>
 <div><b>Связь</b><a href="https://t.me/southdevdes">Telegram @southdevdes</a><a href="mailto:work@southdev.ru">work@southdev.ru</a></div>
-<div><b>Документы</b><a href="https://tochka.southdev.ru/offer.html">Оферта</a><a href="https://tochka.southdev.ru/privacy.html">Политика конфиденциальности</a></div></div></div>
-<div class="ftx-word" aria-hidden="true">Точка роста</div>
+<div><b>Документы</b><a href="/offer">Оферта</a><a href="/privacy">Политика конфиденциальности</a></div></div></div>
+
 <div class="ftx-bot"><span>ИП Симонов Марк Сергеевич · ИНН 231805803889 · ОГРНИП 323237500350852</span><span>3–9 января 2027 · онлайн</span></div>
-</div></div></footer><div class="mcta"><a class="btn b-blue" href="/#price">Записаться</a><a class="btn b-line" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div><script>
+<div class="ftx-wm" aria-hidden="true"><span class="cl cl-walk" aria-hidden="true"><svg class="cl-svg" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true"><g class="cl-hop"><rect x="4" y="3" width="1" height="1" fill="#D93A3A"/><rect x="5" y="3" width="1" height="1" fill="#D93A3A"/><rect x="6" y="3" width="1" height="1" fill="#D93A3A"/><rect x="7" y="3" width="1" height="1" fill="#D93A3A"/><rect x="8" y="3" width="1" height="1" fill="#D93A3A"/><rect x="9" y="3" width="1" height="1" fill="#D93A3A"/><rect x="10" y="3" width="1" height="1" fill="#D93A3A"/><rect x="6" y="2" width="1" height="1" fill="#D93A3A"/><rect x="7" y="2" width="1" height="1" fill="#D93A3A"/><rect x="8" y="2" width="1" height="1" fill="#D93A3A"/><rect x="9" y="2" width="1" height="1" fill="#D93A3A"/><rect x="10" y="2" width="1" height="1" fill="#D93A3A"/><rect x="9" y="1" width="1" height="1" fill="#D93A3A"/><rect x="10" y="1" width="1" height="1" fill="#D93A3A"/><rect x="11" y="1" width="1" height="1" fill="#D93A3A"/><rect x="3" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="4" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="5" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="6" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="7" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="8" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="9" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="10" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="11" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="12" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="12" y="0" width="1" height="1" fill="#FFFFFF"/><rect x="13" y="0" width="1" height="1" fill="#FFFFFF"/><rect x="12" y="1" width="1" height="1" fill="#FFFFFF"/><rect x="13" y="1" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="5" width="1" height="1" fill="#D97757"/><rect x="4" y="5" width="1" height="1" fill="#D97757"/><rect x="5" y="5" width="1" height="1" fill="#D97757"/><rect x="6" y="5" width="1" height="1" fill="#D97757"/><rect x="7" y="5" width="1" height="1" fill="#D97757"/><rect x="8" y="5" width="1" height="1" fill="#D97757"/><rect x="9" y="5" width="1" height="1" fill="#D97757"/><rect x="10" y="5" width="1" height="1" fill="#D97757"/><rect x="11" y="5" width="1" height="1" fill="#D97757"/><rect x="12" y="5" width="1" height="1" fill="#D97757"/><rect x="1" y="6" width="1" height="1" fill="#D97757"/><rect x="2" y="6" width="1" height="1" fill="#D97757"/><rect x="3" y="6" width="1" height="1" fill="#D97757"/><rect x="4" y="6" width="1" height="1" fill="#D97757"/><rect x="6" y="6" width="1" height="1" fill="#D97757"/><rect x="7" y="6" width="1" height="1" fill="#D97757"/><rect x="8" y="6" width="1" height="1" fill="#D97757"/><rect x="9" y="6" width="1" height="1" fill="#D97757"/><rect x="11" y="6" width="1" height="1" fill="#D97757"/><rect x="12" y="6" width="1" height="1" fill="#D97757"/><rect x="13" y="6" width="1" height="1" fill="#D97757"/><rect x="14" y="6" width="1" height="1" fill="#D97757"/><rect x="1" y="7" width="1" height="1" fill="#D97757"/><rect x="2" y="7" width="1" height="1" fill="#D97757"/><rect x="3" y="7" width="1" height="1" fill="#D97757"/><rect x="4" y="7" width="1" height="1" fill="#D97757"/><rect x="6" y="7" width="1" height="1" fill="#D97757"/><rect x="7" y="7" width="1" height="1" fill="#D97757"/><rect x="8" y="7" width="1" height="1" fill="#D97757"/><rect x="9" y="7" width="1" height="1" fill="#D97757"/><rect x="11" y="7" width="1" height="1" fill="#D97757"/><rect x="12" y="7" width="1" height="1" fill="#D97757"/><rect x="13" y="7" width="1" height="1" fill="#D97757"/><rect x="14" y="7" width="1" height="1" fill="#D97757"/><rect x="3" y="8" width="1" height="1" fill="#D97757"/><rect x="4" y="8" width="1" height="1" fill="#D97757"/><rect x="5" y="8" width="1" height="1" fill="#D97757"/><rect x="6" y="8" width="1" height="1" fill="#D97757"/><rect x="7" y="8" width="1" height="1" fill="#D97757"/><rect x="8" y="8" width="1" height="1" fill="#D97757"/><rect x="9" y="8" width="1" height="1" fill="#D97757"/><rect x="10" y="8" width="1" height="1" fill="#D97757"/><rect x="11" y="8" width="1" height="1" fill="#D97757"/><rect x="12" y="8" width="1" height="1" fill="#D97757"/><rect x="3" y="9" width="1" height="1" fill="#D97757"/><rect x="4" y="9" width="1" height="1" fill="#D97757"/><rect x="5" y="9" width="1" height="1" fill="#D97757"/><rect x="6" y="9" width="1" height="1" fill="#D97757"/><rect x="7" y="9" width="1" height="1" fill="#D97757"/><rect x="8" y="9" width="1" height="1" fill="#D97757"/><rect x="9" y="9" width="1" height="1" fill="#D97757"/><rect x="10" y="9" width="1" height="1" fill="#D97757"/><rect x="11" y="9" width="1" height="1" fill="#D97757"/><rect x="12" y="9" width="1" height="1" fill="#D97757"/><g class="cl-eye"><rect x="5" y="6" width="1" height="1" fill="#1A1210"/><rect x="10" y="6" width="1" height="1" fill="#1A1210"/><rect x="5" y="7" width="1" height="1" fill="#1A1210"/><rect x="10" y="7" width="1" height="1" fill="#1A1210"/></g></g><g class="cl-legs"><rect x="3" y="10" width="1" height="1" fill="#D97757"/><rect x="5" y="10" width="1" height="1" fill="#D97757"/><rect x="10" y="10" width="1" height="1" fill="#D97757"/><rect x="12" y="10" width="1" height="1" fill="#D97757"/><rect x="3" y="11" width="1" height="1" fill="#D97757"/><rect x="5" y="11" width="1" height="1" fill="#D97757"/><rect x="10" y="11" width="1" height="1" fill="#D97757"/><rect x="12" y="11" width="1" height="1" fill="#D97757"/></g></svg></span><span>Точка роста</span></div></div></div></footer><a class="totop" href="#" aria-label="Наверх"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a><div class="mcta"><a class="btn b-blue" href="/#price">Записаться</a><a class="btn b-line" href="https://t.me/tochka_rosta_design_bot?start=free">День 1 бесплатно</a></div><script>
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var m=document.querySelector('.mcta'),h=document.querySelector('.hero,.c-hero,.a-hero'),p=document.getElementById('price');
@@ -774,4 +821,9 @@ var k=document.querySelector('.htk');if(k&&matchMedia('(pointer:fine)').matches)
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'120px 0px'});document.querySelectorAll('section').forEach(function(e){io2.observe(e)});
 var t=document.querySelectorAll('[data-timer]');if(t.length){var end=new Date('2027-01-01T00:00:00+03:00').getTime();var u=function(){var s=Math.max(0,Math.floor((end-Date.now())/1000));var d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60);t.forEach(function(x){x.textContent=d+' дн '+hh+' ч '+(mm<10?'0':'')+mm+' мин'})};u();setInterval(u,30000)}
 })();
+</script><script>
+(function(){var h=document.querySelector('.hdr'),t=document.querySelector('.totop'),f=document.querySelector('.ftx'),ly=scrollY;
+addEventListener('scroll',function(){var y=scrollY;if(h){h.classList.toggle('hide',y>ly&&y>300);}ly=y;
+ if(t&&f){t.classList.toggle('on',f.getBoundingClientRect().top<innerHeight*1.1)}},{passive:true});
+if(t)t.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})});})();
 </script></body></html>
