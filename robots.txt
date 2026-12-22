@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://express.southdev.ru/sitemap.xml

@@ -9,6 +9,15 @@
      "value": "public, max-age=0, must-revalidate"
     }
    ]
+  },
+  {
+   "source": "/(v1|v2)(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
   }
  ]
 }
