@@ -9,7 +9,7 @@ export const SURFACES = Object.freeze({
   seo: { title: 'SEO-панель', headline: 'Разберём\nцифры', intro: 'Индексация и поисковая аналитика', prompts: ['Состояние индексации', 'Чек-лист SEO', 'Объяснить показатель'], scope: 'Команда' },
   dsx: { title: 'Помощник DSX', headline: 'Чем могу\nпомочь?', intro: 'Расскажу об услугах или соберу черновик брифа', prompts: ['Обсудить проект', 'Как мы работаем', 'Стоимость', T('Что делает DSX', 'услуги'), T('Есть ли гарантии', 'гарантии')], scope: 'Клиент' },
   student: { title: 'Помощник DSX Education', headline: 'Что хочешь\nузнать?', intro: 'Отвечу про курсы и интенсив', prompts: ['Курсы DSX', 'Точка роста', T('Когда занятия', 'Точка роста: когда занятия'), T('Кому подойдёт', 'Точка роста: кому подойдёт')], scope: 'Ученик DSX' },
-  course: { title: 'Помощник по курсу', headline: 'Спроси\nо курсе', intro: 'Отвечу про программу, даты и оплату', prompts: [T('Что в программе', 'что в программе'), 'Кому подойдёт', 'Стоимость', 'Когда занятия', T('Нужен ли код', 'код')], scope: 'Ученик курса' }
+  course: { title: 'Помощник по курсу', headline: 'Спроси\nо курсе', intro: 'Отвечу про программу, даты и оплату', prompts: [T('Что в программе', 'что в программе'), 'Кому подойдёт', 'Стоимость'], scope: 'Ученик курса' }
 });
 export const DEMO_ADAPTER = Object.freeze({
   live: false,
@@ -44,8 +44,19 @@ function rich(node, text) {
   }
   node.append(text.slice(at)); return node;
 }
-/** Turns a plain adapter reply into a card: source button, step of the brief, finished brief. Unknown shapes stay plain text. */
-function answerCard(raw) {
+/** Course action allow-list, fixed links only; user input never enters a Telegram URL. */
+function courseLink(action, cssClass) {
+  const label = String(action?.label || ''), href = String(action?.href || '');
+  const bot = 'https://t.me/tochka_rosta_design_bot?start=free';
+  const mark = 'https://t.me/futuristicmarko?text='+encodeURIComponent('Марк, привет! Хочу уточнить вопрос по интенсиву «Точка роста».');
+  if (!((href===bot&&label==='Бесплатный урок в боте')||(href===mark&&label==='Задать вопрос Марку'))) return null;
+  const link=el('a',cssClass,label); link.href=href; link.target='_blank';link.rel='noopener noreferrer'; link.referrerPolicy='no-referrer';
+  link.title = href===mark ? 'Откроется черновик в Telegram, вы отправите его сами' : 'Открыть официальный бот «Точка роста»';
+  if(cssClass==='cta') link.insertAdjacentHTML('beforeend',I.out);
+  return link;
+}
+/** Turns a plain adapter reply into a card: source button, step of the brief, finished brief, or approved course actions. */
+function answerCard(raw, actions = []) {
   const card = el('div', 'msg bot'); let text = raw, source = null;
   const s = text.match(/\n+Источник:\s*(https?:\/\/\S+)\s*$/); if (s) { source = s[1]; text = text.slice(0, s.index); }
   const step = text.match(/(?:^|\n)(\d)\/(\d)\.\s+([\s\S]+)$/);
@@ -70,7 +81,9 @@ function answerCard(raw) {
     b.onclick = async () => { try { await navigator.clipboard.writeText(card.dataset.copy); b.innerHTML = I.done; b.append('Скопировано'); } catch { b.textContent = 'Не удалось скопировать, выделите текст'; } };
     card.append(b);
   }
-  if (source) {
+  const links = Array.isArray(actions) ? actions.slice(0,2).map(a=>courseLink(a,'cta')).filter(Boolean) : [];
+  if(links.length){card.classList.add('wide');const group=el('div','course-actions');group.setAttribute('aria-label','Перейти в Telegram');group.append(...links);card.append(group);}
+  if (source && !links.length) {
     let same = false; try { const u = new URL(source); same = u.origin === location.origin && u.pathname === location.pathname; } catch { source = null; }
     if (source && !same) { card.classList.add('wide'); const a = el('a', 'cta', 'Открыть на сайте'); a.href = source; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.insertAdjacentHTML('beforeend', I.out); card.append(a); }
   }
@@ -116,7 +129,8 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     topics.replaceChildren(); topics.scrollLeft = 0;
     const list = brief ? [T('Отменить бриф', 'отмена')] : SURFACES[current].prompts.map(p => typeof p === 'string' ? T(p) : p).filter(p => !used.has(p.label));
     for (const p of list) { const b = el('button', '', p.label); b.type = 'button'; b.disabled = busy; b.onclick = () => { if (!brief) used.add(p.label); if (faq) submit(p.label, p.ask); else { input.value = p.label; grow(); update(); input.focus(); } }; topics.append(b); }
-    topics.hidden = !list.length;
+    if (!brief && current==='course' && faq && Array.isArray(adapter.homeActions)) for(const a of adapter.homeActions.slice(0,2)){const link=courseLink(a,'quick-link');if(link)topics.append(link);}
+    topics.hidden = !topics.children.length;
   }
   function update() { send.disabled = busy || pendingStart || !!dictation || !!recording || (!input.value.trim() && !audio); mic.disabled = busy || pendingStart; topics.querySelectorAll('button').forEach(b => { b.disabled = busy; }); }
   function grow() { input.style.height = '44px'; if (input.value) input.style.height = Math.min(106, input.scrollHeight) + 'px'; }
@@ -134,7 +148,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     try {
       const result = await adapter.send({ text: ask, audio: attached, surface: current });
       if (destroyed || gen !== generation) return; end();
-      const raw = String(result?.text ?? 'Ответ недоступен.'), { card, step } = answerCard(raw); speechButton(card, raw); add(card); discard(); face.play('idle'); busy = false; setTopics(step);
+      const raw = String(result?.text ?? 'Ответ недоступен.'), { card, step } = answerCard(raw,current==='course'?result?.actions:[]); speechButton(card, raw); add(card); discard(); face.play('idle'); busy = false; setTopics(step);
     } catch (error) {
       if (destroyed || gen !== generation) return; end(); busy = false; face.play('failed');
       const limit = error?.code === 'BUDGET_LIMIT', card = el('div', 'msg bot fail'); card.setAttribute('role', 'alert');
