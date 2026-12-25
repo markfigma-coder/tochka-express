@@ -2,6 +2,7 @@
 import { CSS } from './nox-styles.js';
 import { createCharacter } from './nox-character.js';
 import { createBrowserReader, publicSpeechText } from './nox-speech.js';
+import { fixedClipFor } from './nox-recorded.js';
 
 const T = (label, ask) => ({ label, ask: ask || label });        // ask: wording the FAQ matcher understands
 export const SURFACES = Object.freeze({
@@ -104,7 +105,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
 <form class="capsule"><button class="tap mic" type="button" aria-label="Записать голосовое" hidden>${I.mic}</button><textarea rows="1" maxlength="2000" enterkeyhint="send" autocomplete="off" aria-label="Сообщение Nox"></textarea><button class="tap send" type="submit" aria-label="Отправить сообщение">${I.send}</button></form><p class="note" role="status"></p></div></section>`;
   const $ = s => root.querySelector(s), panel = $('.panel'), launch = $('.launch'), input = $('textarea'), log = $('.log'), topics = $('.topics'), note = $('.note'), mic = $('.mic'), send = $('.send'), voice = $('.voice'), player = $('audio'), stats = $('.stats'), back = $('.back');
   const peek = createCharacter($('.peek span'), { full: false }), face = createCharacter($('.face span')), hero = createCharacter($('.hero'));
-  const faq = adapter.mode === 'faq', browserSTT = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition, nativeDictation = faq && typeof browserSTT === 'function', canRecord = adapter.recording === true || nativeDictation, reader = createBrowserReader(), localTTS = faq && reader.available, fine = matchMedia('(pointer:fine)');
+  const faq = adapter.mode === 'faq', browserSTT = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition, nativeDictation = faq && typeof browserSTT === 'function', canRecord = adapter.recording === true || nativeDictation, reader = createBrowserReader(), localTTS = faq && (reader.available || adapter.homeActions?.length > 0), fine = matchMedia('(pointer:fine)');
   let current, view = 'home', beforeUsage = 'home', busy = false, generation = 0, destroyed = false, hideTimer = 0, gazeTimer = 0, waitTimer = 0;
   const autoReadButton = $('.auto-read'); autoReadButton.hidden = !localTTS;
   let autoRead = false, remoteSpeechAllowed = false, lastPublicAnswer = null;
@@ -137,7 +138,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
   }
   function update() { send.disabled = busy || pendingStart || !!dictation || !!recording || (!input.value.trim() && !audio); mic.disabled = busy || pendingStart; topics.querySelectorAll('button').forEach(b => { b.disabled = busy; }); }
   function grow() { input.style.height = '44px'; if (input.value) input.style.height = Math.min(106, input.scrollHeight) + 'px'; }
-  const idleNote = () => faq ? (nativeDictation ? 'Справочник, не ИИ. Голос — сервис браузера.' : 'Справочник, не ИИ. Можно диктовать с клавиатуры.') : adapter.live ? '' : 'Демо: сообщения никуда не отправляются.';
+  const idleNote = () => faq ? (nativeDictation ? 'Справочник, не ИИ. Записанный голос; диктовка браузера.' : 'Справочник, не ИИ. Можно озвучить ответ или диктовать с клавиатуры.') : adapter.live ? '' : 'Демо: сообщения никуда не отправляются.';
   const scopeText = () => SURFACES[current].title;
 
   async function submit(text, ask = text) {
@@ -167,7 +168,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     root.querySelectorAll('.consent').forEach(n => n.remove());
     if (!a) return;
     if (a.browser) reader.stop();
-    a.audio?.pause(); if (a.url) URL.revokeObjectURL(a.url);
+    a.audio?.pause(); if (a.recorded) { a.audio.removeAttribute('src'); a.audio.load(); a.audio.remove(); } if (a.url) URL.revokeObjectURL(a.url);
     label(a.button, 'speaker', 'Озвучить');
   }
   function label(b, icon, text) {
@@ -178,6 +179,16 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     resetSpeech(); const seq = speechGen, a = { button, phase: 'loading' }; speaking = a; label(button, 'stop', 'Готовлю голос');
     try { const blob = await adapter.speak(text); if (seq !== speechGen || destroyed) return; a.url = URL.createObjectURL(blob); a.audio = new Audio(a.url); a.phase = 'ready'; a.audio.addEventListener('ended', () => { if (speaking === a) resetSpeech(); }, { once: true }); await playReady(a); }
     catch (e) { if (seq === speechGen && speaking === a) { resetSpeech(); label(button, 'speaker', ['TTS_UNAVAILABLE', 'VOICE_UNAVAILABLE'].includes(e?.code) ? 'Голос не подключён' : 'Не удалось озвучить, повторить'); } }
+  }
+  function recordedSpeak(answer) {
+    resetSpeech(); const { card, button, clip } = answer;
+    const audio = el('audio'); audio.hidden = true; audio.preload = 'none'; audio.src = String(clip);
+    card.append(audio); const a = { button, audio, phase: 'loading', recorded: true }; speaking = a;
+    button.title = 'Записанный русский голос'; label(button, 'stop', 'Остановить');
+    audio.addEventListener('ended', () => { if (speaking === a) resetSpeech(); }, { once: true });
+    audio.addEventListener('error', () => { if (speaking === a) { resetSpeech(); answer.clip = null; note.textContent = 'Запись не загрузилась. Нажмите «Озвучить» ещё раз для голоса браузера.'; } }, { once: true });
+    // play() called synchronously from the user's tap; no external service or fetch before it.
+    playReady(a);
   }
   function browserSpeak(text, button, allowRemote) {
     resetSpeech(); const a = { button, phase: 'loading', browser: true }; speaking = a; label(button, 'stop', 'Остановить');
@@ -198,8 +209,9 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
   function requestBrowserSpeech(answer, automatic = false) {
     const { card, message, button } = answer;
     if (destroyed || host.dataset.open !== 'true' || !card.isConnected) return;
-    if (speaking?.button === button) { if (!automatic) resetSpeech(); return; }
-    if (!localTTS || !message) { if (!automatic) note.textContent = 'Для этого ответа голос недоступен. Ответ доступен текстом.'; return; }
+    if (speaking?.button === button) { if (!automatic) { if (speaking.phase === 'ready') playReady(speaking); else resetSpeech(); } return; }
+    if (answer.clip) { recordedSpeak(answer); return; }
+    if (!reader.available || !message) { if (!automatic) note.textContent = 'Для этого ответа голос недоступен. Ответ доступен текстом.'; return; }
     if (reader.hasLocal() || remoteSpeechAllowed) {
       const status = browserSpeak(message, button, remoteSpeechAllowed);
       if (status === 'consent-required' && !automatic) askBrowserConsent(card, message, button);
@@ -219,15 +231,17 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     autoRead = !autoRead; updateAutoRead();
     if (!autoRead) { resetSpeech(); note.textContent = idleNote(); return; }
     if (lastPublicAnswer?.card.isConnected && speaking?.button !== lastPublicAnswer.button) requestBrowserSpeech(lastPublicAnswer);
-    else note.textContent = 'Автоозвучка включена. Если нет локального русского голоса, нажмите «Озвучить» в первом ответе и разрешите голос браузера.';
+    else note.textContent = 'Автоозвучка включена. Если браузер блокирует автовоспроизведение, нажмите «Озвучить» в ответе.';
   });
   function speechButton(card, text, result) {
     if (faq) {
       const message = publicSpeechText(result, !!card.dataset.copy), button = el('button', 'tts');
       button.type = 'button'; label(button, 'speaker', 'Озвучить'); card.append(button);
-      const answer = { card, message, button }; lastPublicAnswer = answer;
+      const clip = current === 'course' && message ? fixedClipFor(message) : null;
+      const answer = { card, message, button, clip };
+      if (clip) button.title = 'Записанный русский голос'; lastPublicAnswer = answer;
       button.onclick = () => requestBrowserSpeech(answer);
-      if (!localTTS || !message) { button.title = 'Голос недоступен для этого ответа'; }
+      if (!clip && (!reader.available || !message)) { button.title = 'Голос недоступен для этого ответа'; }
       if (autoRead && message) queueMicrotask(() => requestBrowserSpeech(answer, true));
       return;
     }
