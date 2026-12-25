@@ -1,6 +1,7 @@
 /** Nox UI 1.0. Same public API and adapter contract as v0.35; new interface. No network requests of its own. */
 import { CSS } from './nox-styles.js';
 import { createCharacter } from './nox-character.js';
+import { createBrowserReader, publicSpeechText } from './nox-speech.js';
 
 const T = (label, ask) => ({ label, ask: ask || label });        // ask: wording the FAQ matcher understands
 export const SURFACES = Object.freeze({
@@ -97,14 +98,16 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
   root.innerHTML = `<style>${CSS}</style><div class="scrim"></div>
 <button class="launch" type="button" aria-expanded="false" aria-controls="panel"><span class="peek"><span></span></span><span class="label">Спросить Nox</span></button>
 <section class="panel" id="panel" role="dialog" aria-labelledby="title" data-view="home" hidden>
-<header><button class="tap back" type="button" aria-label="Назад к диалогу" hidden>${I.back}</button><div class="face"><span></span></div><div class="id"><h2 id="title">Nox</h2><p class="scope"></p></div><button class="tap stats" type="button" aria-label="Расход агентов" hidden>${I.stats}</button><button class="tap close" type="button" aria-label="Закрыть чат">${I.close}</button></header>
+<header><button class="tap back" type="button" aria-label="Назад к диалогу" hidden>${I.back}</button><div class="face"><span></span></div><div class="id"><h2 id="title">Nox</h2><p class="scope"></p></div><button class="tap stats" type="button" aria-label="Расход агентов" hidden>${I.stats}</button><button class="tap auto-read" type="button" aria-label="Включить автоозвучку" title="Автоозвучка выключена" aria-pressed="false" hidden>${I.speaker}</button><button class="tap close" type="button" aria-label="Закрыть чат">${I.close}</button></header>
 <div class="stage"><div class="home"><h3></h3><p></p><span class="hero"></span></div><div class="log" role="log" aria-live="polite" aria-label="Переписка" tabindex="-1"></div></div>
 <div class="dock"><div class="topics" role="group" aria-label="Темы"></div><div class="voice" hidden><audio controls aria-label="Записанное голосовое"></audio><button type="button">Удалить</button></div>
 <form class="capsule"><button class="tap mic" type="button" aria-label="Записать голосовое" hidden>${I.mic}</button><textarea rows="1" maxlength="2000" enterkeyhint="send" autocomplete="off" aria-label="Сообщение Nox"></textarea><button class="tap send" type="submit" aria-label="Отправить сообщение">${I.send}</button></form><p class="note" role="status"></p></div></section>`;
   const $ = s => root.querySelector(s), panel = $('.panel'), launch = $('.launch'), input = $('textarea'), log = $('.log'), topics = $('.topics'), note = $('.note'), mic = $('.mic'), send = $('.send'), voice = $('.voice'), player = $('audio'), stats = $('.stats'), back = $('.back');
   const peek = createCharacter($('.peek span'), { full: false }), face = createCharacter($('.face span')), hero = createCharacter($('.hero'));
-  const faq = adapter.mode === 'faq', browserSTT = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition, nativeDictation = faq && typeof browserSTT === 'function', canRecord = adapter.recording === true || nativeDictation, localTTS = faq && 'speechSynthesis' in globalThis && typeof globalThis.SpeechSynthesisUtterance === 'function', fine = matchMedia('(pointer:fine)');
+  const faq = adapter.mode === 'faq', browserSTT = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition, nativeDictation = faq && typeof browserSTT === 'function', canRecord = adapter.recording === true || nativeDictation, reader = createBrowserReader(), localTTS = faq && reader.available, fine = matchMedia('(pointer:fine)');
   let current, view = 'home', beforeUsage = 'home', busy = false, generation = 0, destroyed = false, hideTimer = 0, gazeTimer = 0, waitTimer = 0;
+  const autoReadButton = $('.auto-read'); autoReadButton.hidden = !localTTS;
+  let autoRead = false, remoteSpeechAllowed = false, lastPublicAnswer = null;
   let dictation = null, recording = null, pendingStart = false, audio = null, audioURL = null, speaking = null, speechGen = 0, usageNode = null, used = new Set();
 
   /* views */
@@ -148,7 +151,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     try {
       const result = await adapter.send({ text: ask, audio: attached, surface: current });
       if (destroyed || gen !== generation) return; end();
-      const raw = String(result?.text ?? 'Ответ недоступен.'), { card, step } = answerCard(raw,current==='course'?result?.actions:[]); speechButton(card, raw); add(card); discard(); face.play('idle'); busy = false; setTopics(step);
+      const raw = String(result?.text ?? 'Ответ недоступен.'), { card, step } = answerCard(raw,current==='course'?result?.actions:[]); speechButton(card, raw, result); add(card); discard(); face.play('idle'); busy = false; setTopics(step);
     } catch (error) {
       if (destroyed || gen !== generation) return; end(); busy = false; face.play('failed');
       const limit = error?.code === 'BUDGET_LIMIT', card = el('div', 'msg bot fail'); card.setAttribute('role', 'alert');
@@ -158,28 +161,80 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     } finally { if (gen === generation && !destroyed) { $('.scope').textContent = scopeText(); update(); } }
   }
 
-  /* spoken answers: owner only, asked every time */
-  function resetSpeech() { speechGen++; const a = speaking; speaking = null; root.querySelectorAll('.consent').forEach(n => n.remove()); if (!a) return; a.audio?.pause(); if (a.utterance) globalThis.speechSynthesis.cancel(); if (a.url) URL.revokeObjectURL(a.url); label(a.button, 'speaker', 'Озвучить'); }
-  function label(b, icon, text) { b.innerHTML = I[icon]; b.append(text); }
+  /* Spoken answers: public browser synthesis; private provider keeps its own explicit consent. */
+  function resetSpeech() {
+    speechGen++; const a = speaking; speaking = null;
+    root.querySelectorAll('.consent').forEach(n => n.remove());
+    if (!a) return;
+    if (a.browser) reader.stop();
+    a.audio?.pause(); if (a.url) URL.revokeObjectURL(a.url);
+    label(a.button, 'speaker', 'Озвучить');
+  }
+  function label(b, icon, text) {
+    b.innerHTML = I[icon]; b.append(text); b.setAttribute('aria-label', text);
+  }
   async function playReady(a) { try { await a.audio.play(); if (speaking === a) { a.phase = 'playing'; label(a.button, 'stop', 'Остановить'); } } catch { if (speaking === a) { a.phase = 'ready'; label(a.button, 'speaker', 'Голос готов, включить'); } } }
   async function speak(text, button) {
     resetSpeech(); const seq = speechGen, a = { button, phase: 'loading' }; speaking = a; label(button, 'stop', 'Готовлю голос');
     try { const blob = await adapter.speak(text); if (seq !== speechGen || destroyed) return; a.url = URL.createObjectURL(blob); a.audio = new Audio(a.url); a.phase = 'ready'; a.audio.addEventListener('ended', () => { if (speaking === a) resetSpeech(); }, { once: true }); await playReady(a); }
     catch (e) { if (seq === speechGen && speaking === a) { resetSpeech(); label(button, 'speaker', ['TTS_UNAVAILABLE', 'VOICE_UNAVAILABLE'].includes(e?.code) ? 'Голос не подключён' : 'Не удалось озвучить, повторить'); } }
   }
-  function speechButton(card, text) {
-    if (!localTTS && (current !== 'owner' || !adapter.voiceAvailable || typeof adapter.speak !== 'function' || text.length > 500)) return;
+  function browserSpeak(text, button, allowRemote) {
+    resetSpeech(); const a = { button, phase: 'loading', browser: true }; speaking = a; label(button, 'stop', 'Остановить');
+    const status = reader.start(text, {
+      allowRemote,
+      onStart() { if (speaking === a) { a.phase = 'playing'; label(button, 'stop', 'Остановить'); } },
+      onEnd() { if (speaking === a) resetSpeech(); },
+      onError() { if (speaking === a) { resetSpeech(); note.textContent = 'Голос не запустился. Нажмите «Озвучить» или продолжите текстом.'; } }
+    });
+    if (status !== 'started' && speaking === a) { resetSpeech(); return status; }
+    return status;
+  }
+  function askBrowserConsent(card, message, button) {
+    resetSpeech(); const c = el('div', 'consent', 'Локальный русский голос недоступен. Голосовой сервис браузера может получить и обработать текст ответа. Ваши сообщения, контакты и заполненный бриф не передаются. Разрешить озвучивание ответов до закрытия страницы?'), row = el('div'), yes = el('button', '', 'Разрешить озвучку'), no = el('button', '', 'Только текст'); yes.type = no.type = 'button';
+    yes.onclick = () => { c.remove(); remoteSpeechAllowed = true; browserSpeak(message, button, true); };
+    no.onclick = () => { c.remove(); button.focus(); }; row.append(yes, no); c.append(row); card.append(c); c.scrollIntoView({ block: 'nearest' }); yes.focus({ preventScroll: true });
+  }
+  function requestBrowserSpeech(answer, automatic = false) {
+    const { card, message, button } = answer;
+    if (destroyed || host.dataset.open !== 'true' || !card.isConnected) return;
+    if (speaking?.button === button) { if (!automatic) resetSpeech(); return; }
+    if (!localTTS || !message) { if (!automatic) note.textContent = 'Для этого ответа голос недоступен. Ответ доступен текстом.'; return; }
+    if (reader.hasLocal() || remoteSpeechAllowed) {
+      const status = browserSpeak(message, button, remoteSpeechAllowed);
+      if (status === 'consent-required' && !automatic) askBrowserConsent(card, message, button);
+      else if (status === 'unavailable' && !automatic) note.textContent = 'Голос недоступен в этом браузере.';
+      return;
+    }
+    if (!automatic) askBrowserConsent(card, message, button);
+  }
+  function updateAutoRead() {
+    autoReadButton.setAttribute('aria-pressed', String(autoRead));
+    const text = autoRead ? 'Выключить автоозвучку' : 'Включить автоозвучку';
+    autoReadButton.setAttribute('aria-label', text); autoReadButton.title = autoRead ? 'Автоозвучка включена' : 'Автоозвучка выключена';
+    autoReadButton.style.opacity = autoRead ? '1' : '.55';
+    autoReadButton.style.background = autoRead ? 'var(--press)' : '';
+  }
+  autoReadButton.addEventListener('click', () => {
+    autoRead = !autoRead; updateAutoRead();
+    if (!autoRead) { resetSpeech(); note.textContent = idleNote(); return; }
+    if (lastPublicAnswer?.card.isConnected && speaking?.button !== lastPublicAnswer.button) requestBrowserSpeech(lastPublicAnswer);
+    else note.textContent = 'Автоозвучка включена. Если нет локального русского голоса, нажмите «Озвучить» в первом ответе и разрешите голос браузера.';
+  });
+  function speechButton(card, text, result) {
+    if (faq) {
+      const message = publicSpeechText(result, !!card.dataset.copy), button = el('button', 'tts');
+      button.type = 'button'; label(button, 'speaker', 'Озвучить'); card.append(button);
+      const answer = { card, message, button }; lastPublicAnswer = answer;
+      button.onclick = () => requestBrowserSpeech(answer);
+      if (!localTTS || !message) { button.title = 'Голос недоступен для этого ответа'; }
+      if (autoRead && message) queueMicrotask(() => requestBrowserSpeech(answer, true));
+      return;
+    }
+    if (current !== 'owner' || !adapter.voiceAvailable || typeof adapter.speak !== 'function' || text.length > 500) return;
     const b = el('button', 'tts'); b.type = 'button'; label(b, 'speaker', 'Озвучить'); card.append(b);
     b.onclick = () => {
       if (speaking?.button === b) return speaking.phase === 'ready' ? playReady(speaking) : resetSpeech();
-      if (localTTS) {
-        resetSpeech(); const synth = globalThis.speechSynthesis, voice = synth.getVoices().find(v => /^ru(?:-|_)/i.test(v.lang) && v.localService);
-        if (!voice) { note.textContent = 'Локальный русский голос недоступен. Ответ доступен текстом.'; return; }
-        const utterance = new SpeechSynthesisUtterance(text.replace(/\nИсточник:.*$/s, '').replace(/https?:\/\/\S+/g, 'ссылка в ответе'));
-        utterance.lang = 'ru-RU'; utterance.voice = voice; utterance.rate = 1; const a = { button: b, phase: 'playing', utterance }; speaking = a;
-        utterance.onend = () => { if (speaking === a) resetSpeech(); }; utterance.onerror = () => { if (speaking === a) { resetSpeech(); note.textContent = 'Не удалось озвучить. Ответ доступен текстом.'; } };
-        try { synth.speak(utterance); label(b, 'stop', 'Остановить'); } catch { resetSpeech(); note.textContent = 'Не удалось озвучить. Ответ доступен текстом.'; } return;
-      }
       resetSpeech(); const c = el('div', 'consent', 'Текст ответа уйдёт внешнему голосовому сервису и может храниться по его правилам. Не озвучивай личное.'), row = el('div'), yes = el('button', '', 'Озвучить'), no = el('button', '', 'Отмена'); yes.type = no.type = 'button';
       yes.onclick = () => { c.remove(); speak(text, b); }; no.onclick = () => { c.remove(); b.focus(); }; row.append(yes, no); c.append(row); card.append(c); c.scrollIntoView({ block: 'nearest' }); yes.focus({ preventScroll: true });
     };
@@ -227,7 +282,7 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
   }
   function setSurface(next) {
     if (!SURFACES[next]) throw Error('Unknown Nox surface');
-    generation++; busy = false; clearTimeout(waitTimer); resetSpeech(); stopDictation(); stopRecord(false); discard(); current = next; used = new Set(); input.value = ''; grow(); log.replaceChildren(); usageNode?.remove(); usageNode = null; beforeUsage = 'home';
+    generation++; busy = false; clearTimeout(waitTimer); resetSpeech(); stopDictation(); stopRecord(false); discard(); current = next; autoRead = false; remoteSpeechAllowed = false; lastPublicAnswer = null; updateAutoRead(); used = new Set(); input.value = ''; grow(); log.replaceChildren(); usageNode?.remove(); usageNode = null; beforeUsage = 'home';
     const s = SURFACES[next]; $('.scope').textContent = s.title; $('.home h3').textContent = s.headline; $('.home p').textContent = s.intro; input.placeholder = 'Напиши Nox'; note.textContent = idleNote(); mic.hidden = !canRecord; if (nativeDictation) mic.setAttribute('aria-label', 'Диктовать сообщение'); face.play('idle'); show('home'); setTopics(); update();
   }
 
@@ -267,6 +322,6 @@ export function createNoxWidget({ container = document.body, surface = 'dsx', ad
     host, open, close, setSurface,
     showUsage() { if (canUsage()) { open(); openUsage(); } },
     setDraft(text) { input.value = String(text).slice(0, 2000); grow(); update(); },
-    destroy() { destroyed = true; liftWatch?.disconnect(); cancelAnimationFrame(liftFrame); liftTimers.forEach(clearTimeout); document.removeEventListener('transitionend', queueLift, true); window.removeEventListener('scroll', settleLift); window.removeEventListener('resize', settleLift); viewport?.removeEventListener('resize', syncViewport); viewport?.removeEventListener('scroll', syncViewport); window.removeEventListener('resize', syncViewport); window.removeEventListener('pointermove', gaze); window.removeEventListener('keydown', keys, true); window.removeEventListener('pointerdown', keys, true); document.removeEventListener('visibilitychange', live); [hideTimer, gazeTimer, waitTimer].forEach(clearTimeout); [peek, face, hero].forEach(c => c.stop()); generation++; resetSpeech(); stopDictation(); stopRecord(false); discard(); host.remove(); }
+    destroy() { destroyed = true; reader.dispose(); liftWatch?.disconnect(); cancelAnimationFrame(liftFrame); liftTimers.forEach(clearTimeout); document.removeEventListener('transitionend', queueLift, true); window.removeEventListener('scroll', settleLift); window.removeEventListener('resize', settleLift); viewport?.removeEventListener('resize', syncViewport); viewport?.removeEventListener('scroll', syncViewport); window.removeEventListener('resize', syncViewport); window.removeEventListener('pointermove', gaze); window.removeEventListener('keydown', keys, true); window.removeEventListener('pointerdown', keys, true); document.removeEventListener('visibilitychange', live); [hideTimer, gazeTimer, waitTimer].forEach(clearTimeout); [peek, face, hero].forEach(c => c.stop()); generation++; resetSpeech(); stopDictation(); stopRecord(false); discard(); host.remove(); }
   };
 }
