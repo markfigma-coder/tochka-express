@@ -785,12 +785,12 @@ function toshaSVG(lv) {
 function toshaTips(ctx) {
   const r = S.rewards, tips = [];
   if (ctx.levelUp) tips.push({ t: `Я вырос — теперь я ${ctx.lv.name}! Спасибо, что учишься.` });
-  if (r && r.daily_available) tips.push({ t: 'Приз дня ждёт. Откроем? Там монеты или скидка.', a: ['Забрать', '#/rewards'] });
-  if (ctx.blocked) tips.push({ t: `Вечер пройден! Следующие открываются с билетом${S.tariffs.coupon ? ' — у тебя скидка −' + S.tariffs.coupon.pct + '%' : ''}.`, a: ['Смотреть', '#/tariffs'] });
-  if (r && r.streak > 1) tips.push({ t: `Серия ${r.streak} ${plural(r.streak, 'день', 'дня', 'дней')}! На 7-й день — 100 монет и −10%.` });
+  if (r && r.daily_available) tips.push({ t: 'Приз дня ждёт. Откроем? Там монеты.', a: ['Забрать', '#/rewards'] });
+  if (ctx.blocked) tips.push({ t: 'Вечер пройден! Следующие открываются с билетом.', a: ['Смотреть', '#/tariffs'] });
+  if (r && r.streak > 1) tips.push({ t: `Серия ${r.streak} ${plural(r.streak, 'день', 'дня', 'дней')}! На 7-й день — 100 монет.` });
   if (ctx.lv.next) tips.push({ t: `До уровня «${ctx.lv.next.name}» — ${ctx.lv.next.xp - ctx.xp} опыта. Уроки дают больше всего.` });
   if (ctx.next) tips.push({ t: `Урок «${ctx.next.title}» даст мне +${20 + (S.rewards ? S.rewards.lesson_coins : 0)} опыта.${ctx.next.duration_min ? ' Это ' + ctx.next.duration_min + ' минут.' : ''}` });
-  if (r) tips.push({ t: `Позови друга: ему −${r.ref.friend_pct}%, тебе −${r.ref.inviter_pct}% и ${r.ref.inviter_coins} монет.`, a: ['Пригласить', '#/rewards'] });
+  if (r) tips.push({ t: `Позови друга: ему ${r.ref.friend_coins} монет, тебе ${r.ref.inviter_coins}.`, a: ['Пригласить', '#/rewards'] });
   tips.push({ t: 'Совет: один герой на кадр. Если не можешь назвать главное одним словом — упрощай.' });
   tips.push({ t: 'Застрял? Напиши Марку прямо в бот — он отвечает лично.' });
   return tips;
@@ -951,7 +951,7 @@ route(/^\/$/, async () => {
         </a>` : blocked && (u.tier !== 'free' || (S.lessons.find((l) => l.day === firstLockedDay.day) || {}).tier === 'free') ? `
         <div class="next"><span class="next-t"><span class="label">Вечер ${firstLockedDay.day - 1} пройден</span><b>Вечер ${firstLockedDay.day} откроется ${(() => { const x = S.lessons.find((l) => l.day === firstLockedDay.day && l.opens_at); return x ? fmtOpens(x.opens_at) : 'в свой день'; })()}</b><span>Бот напишет, когда начнём</span></span></div>` : blocked ? `
         <a class="next" href="#/tariffs">
-          <span class="next-t"><span class="label">Вечер ${firstLockedDay.day - 1} пройден</span><b>Открыть вечера ${firstLockedDay.day}–7</b><span>Билет от ${rub(PRICE.vip)}${S.tariffs.coupon ? ' · твоя скидка −' + S.tariffs.coupon.pct + '%' : ''}</span></span>
+          <span class="next-t"><span class="label">Вечер ${firstLockedDay.day - 1} пройден</span><b>Открыть вечера ${firstLockedDay.day}–7</b><span>Билет от ${rub(PRICE.vip)}</span></span>
           <span class="arrow">${ic.arrow}</span>
         </a>` : `<div class="next done"><span class="next-t"><span class="label">Готово</span><b>Все уроки пройдены</b><span>Новые материалы придут в бот</span></span></div>`}
       </section>`;
@@ -960,9 +960,9 @@ route(/^\/$/, async () => {
   }
 
   const rows = [];
-  if (r && r.daily_available) rows.push(`<a class="row-x" href="#/rewards"><span class="row-ic acc"><span class="daily-mini-dot"></span></span><span class="row-t"><b>Приз дня ждёт</b><span>Монеты или скидка${r.streak ? ' · серия ' + r.streak : ''}</span></span>${ic.chev}</a>`);
+  if (r && r.daily_available) rows.push(`<a class="row-x" href="#/rewards"><span class="row-ic acc"><span class="daily-mini-dot"></span></span><span class="row-t"><b>Приз дня ждёт</b><span>Монеты${r.streak ? ' · серия ' + r.streak : ''}</span></span>${ic.chev}</a>`);
   if (u.tier === 'free' && !blocked) rows.push(`<a class="row-x" href="#/tariffs"><span class="row-ic">${ic.plans}</span><span class="row-t"><b>Билет на интенсив</b><span>Все 7 вечеров и проверка каждого задания</span></span>${ic.chev}</a>`);
-  if (r) rows.push(`<a class="row-x" href="#/rewards"><span class="row-ic">${ic.gift}</span><span class="row-t"><b>Позови друга — −${r.ref.inviter_pct}%</b><span>Другу тоже скидка и ${r.ref.friend_coins} монет</span></span>${ic.chev}</a>`);
+  if (r) rows.push(`<a class="row-x" href="#/rewards"><span class="row-ic">${ic.gift}</span><span class="row-t"><b>Позови друга — +${r.ref.inviter_coins} монет</b><span>Другу ${r.ref.friend_coins} монет на старте</span></span>${ic.chev}</a>`);
 
   const buddy = buddyBlock();
   $app.innerHTML = `
@@ -1163,7 +1163,7 @@ route(/^\/tariffs$/, async () => {
   const u = S.me, t = S.tariffs;
   const vipActive = u.tier === 'vip';
   const seats = t.premium.seats_left;
-  const withCoupon = t.coupon && u.tier !== 'premium';
+  const withCoupon = false; // скидки отключены: оплата идёт по ссылкам Robokassa с фиксированной ценой
   const nLessons = programLessons().length;
   const nDays = S.days.length;
   $app.innerHTML = `
@@ -1519,11 +1519,11 @@ const fmtLeft = (ms) => { const m = Math.max(0, Math.floor(ms / 60000)); return 
 function streakDots(streak, claimedToday) {
   const pos = streak % 7 === 0 && streak > 0 ? 7 : streak % 7;
   return `<div class="streak">${Array.from({ length: 7 }, (_, i) => `<i class="${i < pos ? 'on' : ''} ${i === 6 ? 'big' : ''}"></i>`).join('')}</div>
-    <p class="streak-cap">${claimedToday ? `Серия ${streak} ${plural(streak, 'день', 'дня', 'дней')}` : streak ? `Серия ${streak} ${plural(streak, 'день', 'дня', 'дней')} — не прерывай` : 'Заходи каждый день'} · на 7-й день 100 монет и −10%</p>`;
+    <p class="streak-cap">${claimedToday ? `Серия ${streak} ${plural(streak, 'день', 'дня', 'дней')}` : streak ? `Серия ${streak} ${plural(streak, 'день', 'дня', 'дней')} — не прерывай` : 'Заходи каждый день'} · на 7-й день 100 монет</p>`;
 }
 
 function shareRef(link) {
-  const text = 'Учусь дизайну и заработку в «Точке роста». По моей ссылке — скидка и монеты на старте:';
+  const text = 'Прохожу интенсив «Точка роста» для дизайнеров. По моей ссылке — монеты на старте:';
   const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
   openTgLink(url);
 }
@@ -1537,7 +1537,7 @@ async function copyText(text) {
 
 function prizeSheet(p) {
   const big = p.kind === 'coupon' ? `−${p.pct}%` : p.kind === 'jackpot' ? '+100' : `+${p.coins}`;
-  const sub = p.kind === 'coupon' ? `Скидка на курс · действует 3 дня` : p.kind === 'jackpot' ? 'монет и скидка −10% на курс' : plural(p.coins, 'монета', 'монеты', 'монет');
+  const sub = p.kind === 'coupon' ? `Скидка на курс · действует 3 дня` : p.kind === 'jackpot' ? 'монет за 7 дней подряд' : plural(p.coins, 'монета', 'монеты', 'монет');
   sheet(`<div class="prize">
       <div class="prize-orb"><b></b></div>
       <span class="label">${p.kind === 'jackpot' ? 'Седьмой день' : 'Приз дня'}</span>
@@ -1562,7 +1562,7 @@ route(/^\/rewards$/, async () => {
     <section class="in" style="animation-delay:.06s">
     ${r.daily_available ? `
       <div class="daily on">
-        <div class="daily-top"><span class="label">Приз дня</span><span class="chip">Монеты или скидка</span></div>
+        <div class="daily-top"><span class="label">Приз дня</span><span class="chip">Монеты</span></div>
         <h3>Открой сегодняшний приз</h3>
         ${streakDots(r.streak, false)}
         <button class="btn main full" id="claim">Открыть приз</button>
@@ -1578,16 +1578,16 @@ route(/^\/rewards$/, async () => {
       <div class="section-h"><h2>Пригласи друга</h2><span class="label num">${ref.activated}/${ref.invited}</span></div>
       <div class="card ref">
         <div class="ref-grid">
-          <div><span class="label">Другу</span><b class="num">−${ref.friend_pct}%</b><span>и ${ref.friend_coins} монет сразу</span></div>
-          <div><span class="label">Тебе</span><b class="num">−${ref.inviter_pct}%</b><span>и ${ref.inviter_coins} монет, когда друг пройдёт первый урок</span></div>
+          <div><span class="label">Другу</span><b class="num">+${ref.friend_coins}</b><span>монет сразу</span></div>
+          <div><span class="label">Тебе</span><b class="num">+${ref.inviter_coins}</b><span>монет, когда друг пройдёт первый вечер</span></div>
         </div>
         <div class="ref-link"><span class="num">${h(ref.link.replace('https://', ''))}</span><button class="icon-btn" id="copyRef" aria-label="Скопировать ссылку">${ic.copy}</button></div>
         <button class="btn acc full" id="shareRef">${ic.share} Поделиться ссылкой</button>
-        <p class="hint" style="margin-top:12px">${ref.invited ? `Пришли по ссылке: ${ref.invited}. Начали учиться: ${ref.activated}.` : 'Скидки за друзей копятся: каждый друг — отдельный купон.'}</p>
+        <p class="hint" style="margin-top:12px">${ref.invited ? `Пришли по ссылке: ${ref.invited}. Начали учиться: ${ref.activated}.` : 'За каждого друга — отдельные монеты.'}</p>
       </div>
     </section>
 
-    ${r.coupons.length ? `
+    ${false ? `
     <section class="section in" style="animation-delay:.14s">
       <div class="section-h"><h2>Твои скидки</h2></div>
       <div class="list">${r.coupons.map((c, i) => `<div class="row"><div><b style="font-weight:500">${couponName(c.source)}</b><br><span>${c.expires_at ? 'до ' + fmtDate(c.expires_at) : 'без срока'}${i === 0 ? ' · применится первой' : ''}</span></div><span class="coupon-pct num">−${c.pct}%</span></div>`).join('')}</div>
