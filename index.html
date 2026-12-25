@@ -920,16 +920,35 @@ body{background:var(--paper)}
 .money{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .money>div{background:#FFFFFF;border-radius:24px;padding:24px 28px;font-size:17px;color:#3A3A40}
 .money b{display:block;font-size:22px;font-weight:500;color:var(--ink);margin-bottom:6px}
-/* тарифы v4: корешок с кнопкой */
-.p4 .pass{--cut:230px}
-.p4 .p-stub .btn{font-size:15px;padding:0 16px}
 .h3 .hero-tk{padding-right:28px!important}.h3 .hero-tk .htk{max-width:470px!important;margin:0 auto}
-.p4 .pass h3{font-size:22px;margin-top:16px;font-weight:500}
-.p4 .p-stub{justify-content:center;align-items:stretch;padding:28px 22px;gap:14px;text-align:center}
-.ps-l{font-size:14px;color:#9A9AA2}.ps-p{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:44px;line-height:1}.biz .ps-l{color:#A8A8B0}
-.p4 .p-stub .btn{width:100%;white-space:normal;text-align:center;min-height:64px}
-.p4 .p-cls{background:var(--paper)}
-.p4 .biz .p-cls{background:#FFFFFF;color:var(--ink)}
+/* тарифы v5: сверху название, цена и кнопка, под отрывом состав */
+.tfs{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;align-items:stretch}
+.tf{--bg:#FFFFFF;--sub:#6B6B70;--ln:rgba(14,14,16,.1);--n:14px;display:flex;flex-direction:column;color:var(--ink)}
+.tf-biz{--bg:#0E0E10;--sub:#A8A8B0;--ln:rgba(255,255,255,.14);color:#FFFFFF}
+.tf-a,.tf-b{padding:36px 40px;background:var(--bg)}
+.tf-a{border-radius:32px 32px 0 0;padding-bottom:36px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 96%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 100%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 96%,#000) right/51% 100% no-repeat}
+.tf-b{position:relative;flex:1;margin-top:-1px;padding-top:20px;padding-bottom:28px;border-radius:0 0 32px 32px;-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 96%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 96%,#000) right/51% 100% no-repeat}
+.tf-b:before{content:"";position:absolute;left:24px;right:24px;top:0;border-top:2px dashed var(--ln)}
+.tf-biz .tf-a{background:radial-gradient(110% 120% at 100% 0%,#26357F 0%,#0E0E10 62%)}
+.tf-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.tf-h h3{margin:0;font-size:40px;line-height:1.05;font-weight:500;letter-spacing:-.03em}
+.tf-h span{color:var(--sub);font-size:15px;white-space:nowrap}
+.tf-d{margin:10px 0 0;font-size:18px;line-height:1.35;color:var(--sub)}
+.tf-p{margin-top:36px;display:flex;align-items:center;gap:18px}
+.tf-p b{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:104px;line-height:.8;letter-spacing:.005em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tf-p b small{font-family:'Golos Text',sans-serif;font-weight:500;font-size:.38em;margin-left:6px;vertical-align:.95em}
+.tf-p div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tf-p em{font-style:normal;font-size:14px;line-height:1;font-weight:500;padding:6px 8px;border-radius:6px;background:var(--blue);color:#FFFFFF}
+.tf-biz .tf-p em{background:var(--sign);color:var(--board)}
+.tf-p s{color:var(--sub);font-size:19px;line-height:1;white-space:nowrap}
+.tf .btn{display:flex;width:100%;box-sizing:border-box;margin-top:32px;min-height:60px;border-radius:14px}
+.tf-b ul{list-style:none;margin:0;padding:0}
+.tf-b li{text-wrap:pretty;display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;font-size:17px;line-height:1.4;border-top:1px solid var(--ln)}
+.tf-b li:first-child{border-top:0}
+.tf-b li svg{width:22px;height:22px;margin-top:1px}
+@media (max-width:1100px){.tfs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.tf-a,.tf-b{padding-left:20px;padding-right:20px}.tf-a{padding-top:24px;padding-bottom:22px;border-radius:24px 24px 0 0}.tf-b{padding-top:12px;padding-bottom:16px;border-radius:0 0 24px 24px}.tf-h h3{font-size:32px}.tf-d{font-size:16px;margin-top:8px}.tf-p{margin-top:28px;gap:14px}.tf-p b{font-size:min(84px,20vw)}.tf-p s{font-size:17px}.tf .btn{margin-top:24px;min-height:56px}.tf-b li{font-size:16px}}
+@media (max-width:350px){.tf-p{gap:8px}.tf-p s{font-size:15px}}
 .pay4{margin-top:20px;font-size:15px;color:var(--mut);text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
 .pay4 a{color:var(--blue)}
 /* работы автора */
@@ -955,10 +974,10 @@ body{background:var(--paper)}
 .js .rv,.js .rv.in{opacity:1!important;transform:none!important;transition:none!important}
 .hdr.hide{transform:translateY(-160%)!important}
 @media (min-width:721px){.hdr.hide{transform:none!important}}
-@media (max-width:1100px){.ins{grid-template-columns:1fr}.p4 .pass{--cut:0px;grid-template-columns:1fr;-webkit-mask:none;mask:none}.p4 .p-stub{border-left:0;border-top:2px dashed rgba(14,14,16,.14)}}
+@media (max-width:1100px){.ins{grid-template-columns:1fr}}
 @media (max-width:720px){.msg{padding:18px 18px}.msg p{font-size:16px}.stamps{grid-template-columns:repeat(7,1fr);gap:2px}.sp-c{width:40px;height:40px;font-size:13px}.sp small{font-size:9px;text-align:center}
  .h3 .hero-cta .b-line{display:none}.hn-d{display:none}.h-note{margin-top:10px;font-size:13px;text-align:center}.h3 .hero-tk{padding-right:4px!important}
- .money{grid-template-columns:1fr}.band{padding:56px 0;margin-top:72px;border-radius:28px}.works3{flex-direction:column;gap:20px}.p4 .p-stub{padding:20px}.p4 .pass h3{font-size:19px}}
+ .money{grid-template-columns:1fr}.band{padding:56px 0;margin-top:72px;border-radius:28px}.works3{flex-direction:column;gap:20px}}
 
 @media (max-width:720px){
  .btn{padding:0 16px!important;font-size:16px}
@@ -1109,13 +1128,16 @@ body{background:var(--paper)}
 <section class="sec"><div class="wrap"><div class="try rv"><div><h2>Первый штамп — бесплатный</h2><p class="lead">Пройди первый вечер: настроишь своего ИИ-ассистента и соберёшь КП на живой запрос. Потом решишь, продолжать ли.</p><div class="hero-cta"><a class="btn b-dark" href="https://t.me/tochka_rosta_design_bot?start=free">Пройти первый вечер бесплатно</a></div></div><img decoding="async" src="img/3d/assistant.webp?v=3" srcset="img/3d/assistant-240.webp?v=3 240w, img/3d/assistant-480.webp?v=3 480w, img/3d/assistant.webp?v=3 519w" sizes="(max-width:720px) 140px, 280px" alt="" loading="lazy"></div></div></section>
 
 <section class="sec" id="price"><div class="wrap"><div class="price-top rv"><div><h2>Стоимость</h2></div><span class="timer"><i></i>Новогодняя цена ещё <span data-timer>…</span></span></div>
-<div class="passes p4">
-<div class="pass rv"><div class="p-main"><div class="p-top"><span class="p-cls">Эконом</span></div><h3>Собрать всё самому, с моей проверкой</h3>
-<div class="p-pr"><b>5 900<small>₽</small></b><s>6 900 ₽</s><em>−15%</em></div><p class="p-sub">С 4 января — 6 900 ₽ · 50 мест</p><ul><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>7 вечеров, уроки остаются у тебя</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверка каждого задания, письменно</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Промпты, шаблоны КП, отклика, договора и акта</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Лента заказов и чат участников, демо-день</span></li></ul></div>
-<div class="p-stub"><span class="ps-l">Билет «Эконом»</span><span class="ps-p">5 900 ₽</span><a class="btn b-blue" href="https://tochka.southdev.ru/buy.php?p=eco">Купить Эконом за&nbsp;5&nbsp;900&nbsp;₽</a></div></div>
-<div class="pass biz rv"><div class="p-main"><div class="p-top"><span class="p-cls">Бизнес</span></div><h3>Собрать твоё предложение вместе со мной</h3>
-<div class="p-pr"><b>14 900<small>₽</small></b><s>19 900 ₽</s><em>−25%</em></div><p class="p-sub">С 4 января — 19 900 ₽ · 15 мест</p><ul><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Всё из Эконома</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Видеоразбор каждой работы: что исправить и почему</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30 минут вдвоём: твоя услуга, цена и кому писать первым</span></li></ul></div>
-<div class="p-stub"><span class="ps-l">Билет «Бизнес»</span><span class="ps-p">14 900 ₽</span><a class="btn b-blue" href="https://tochka.southdev.ru/buy.php?p=biz">Купить Бизнес за&nbsp;14&nbsp;900&nbsp;₽</a></div></div></div>
+<div class="tfs">
+<div class="tf rv"><div class="tf-a"><div class="tf-h"><h3>Эконом</h3><span>50 мест</span></div><p class="tf-d">Собрать всё самому, с&nbsp;моей проверкой</p>
+<div class="tf-p"><b>5 900<small>₽</small></b><div><em>−15%</em><s>6 900&nbsp;₽</s></div></div>
+<a class="btn b-blue" href="https://tochka.southdev.ru/buy.php?p=eco">Купить Эконом</a></div>
+<div class="tf-b"><ul><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>7 вечеров, уроки остаются у тебя</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверка каждого задания, письменно</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Промпты, шаблоны КП, отклика, договора и акта</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2B4BFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Лента заказов и чат участников, демо-день</span></li></ul></div></div>
+<div class="tf tf-biz rv"><div class="tf-a"><div class="tf-h"><h3>Бизнес</h3><span>15 мест</span></div><p class="tf-d">Собрать твоё предложение вместе со&nbsp;мной</p>
+<div class="tf-p"><b>14 900<small>₽</small></b><div><em>−25%</em><s>19 900&nbsp;₽</s></div></div>
+<a class="btn b-white" href="https://tochka.southdev.ru/buy.php?p=biz">Купить Бизнес</a></div>
+<div class="tf-b"><ul><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Всё из Эконома</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Видеоразбор каждой работы: что исправить и почему</span></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#0E0E10" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30 минут вдвоём: твоя услуга, цена и кому писать первым</span></li></ul></div></div>
+</div>
 <div class="money rv"><div><b>Около 15% от одного лендинга</b>5 900 ₽ — это примерно седьмая часть заказа на&nbsp;лендинг за&nbsp;40&nbsp;000&nbsp;₽.</div><div><b>Заказы не гарантирую</b>Их приносит твоя работа, а не билет. Я даю услугу, цену, сайт, кейс и отклики, которые можно отправлять дальше.</div></div>
 <p class="pay4 rv">Карта или СБП · Чек на почту · Не подошло — напиши до 4 января, верну всё без вопросов (<a href="https://tochka.southdev.ru/refund.html">условия</a>) · Не подходит способ оплаты? <a href="https://t.me/southdevdes">Напиши мне</a></p></div></section>
 
