@@ -318,12 +318,12 @@ function renderBlocks(blocks, lid) {
         return `<section class="blk b-case"><span class="label">${h(b.title || 'Из моей практики')}</span><div class="prose">${md(b.body)}</div></section>`;
       case 'cards':
         return `<section class="blk">${b.title ? `<h2 class="blk-h">${h(b.title)}</h2>` : ''}
-          <div class="b-cards">${(b.items || []).map((c, i) => `<div class="b-card"><span class="label num">${String(i + 1).padStart(2, '0')}</span><b>${h(c.title)}</b><p>${inline(c.body)}</p></div>`).join('')}</div></section>`;
+          <div class="b-cards">${(b.items || []).map((c, i) => `<div class="b-card"><span class="label num">${String(i + 1).padStart(2, '0')}</span>${c.title ? `<b>${h(c.title)}</b>` : ''}<p>${inline(c.body)}</p></div>`).join('')}</div></section>`;
       case 'tip':
         return `<section class="blk b-tip"><span class="label">Совет</span><p>${inline(b.body)}</p></section>`;
       case 'prompt':
         return `<section class="blk b-prompt">
-          <div class="b-prompt-top"><span class="label">Промпт для Claude</span><button class="btn sm ghost" data-copy="${bi}">Скопировать</button></div>
+          <div class="b-prompt-top"><span class="label">${h(b.label || 'Промпт для Claude')}</span><button class="btn sm ghost" data-copy="${bi}">Скопировать</button></div>
           ${b.title ? `<h3>${h(b.title)}</h3>` : ''}${b.note ? `<p class="muted">${inline(b.note)}</p>` : ''}
           <pre>${h(b.body)}</pre></section>`;
       case 'steps':
