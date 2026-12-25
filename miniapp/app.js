@@ -12,9 +12,9 @@ if (tg) {
   try {
     tg.ready();
     tg.expand();
-    tg.setHeaderColor && tg.setHeaderColor('#0d0f12');
-    tg.setBackgroundColor && tg.setBackgroundColor('#0d0f12');
-    tg.setBottomBarColor && tg.setBottomBarColor('#0d0f12');
+    tg.setHeaderColor && tg.setHeaderColor('#F2F1EC');
+    tg.setBackgroundColor && tg.setBackgroundColor('#F2F1EC');
+    tg.setBottomBarColor && tg.setBottomBarColor('#F2F1EC');
     tg.disableVerticalSwipes && tg.disableVerticalSwipes();
   } catch (e) {}
 }
@@ -182,9 +182,9 @@ const nextLesson = () => S.lessons.find((l) => l.kind === 'lesson' && !l.locked 
 function groups(list) {
   const map = new Map();
   for (const l of list) {
-    const key = l.day ? 'd' + l.day : 'm' + (l.module || '');
+    const key = (l.day || l.day === 0) ? 'd' + l.day : 'm' + (l.module || '');
     if (!map.has(key)) {
-      const d = l.day ? S.days.find((x) => +x.day === l.day) : null;
+      const d = S.days.find((x) => +x.day === l.day) || null;
       map.set(key, { label: l.day ? `Вечер ${l.day}${d ? ' · ' + d.title : ''}` : (l.module || 'Курс'), day: l.day, title: d ? d.title : (l.module || 'Курс'), goal: d ? d.goal : '', items: [] });
     }
     map.get(key).items.push(l);
@@ -330,9 +330,9 @@ function renderBlocks(blocks, lid) {
         return `<section class="blk">${b.title ? `<h2 class="blk-h">${h(b.title)}</h2>` : ''}
           <div class="list">${(b.items || []).map((t, i) => checkRow(`${k}:${i}`, t, 'num-' + (i + 1))).join('')}</div></section>`;
       case 'exercise':
-        return `<section class="blk b-ex"><span class="label">Упражнение</span>${b.title ? `<h3>${h(capFirst(b.title.replace(/^Упражнение:\s*/i, '')))}</h3>` : ''}
+        return `<section class="blk b-ex"><span class="label">${h(b.label || 'Упражнение')}</span>${b.title ? `<h3>${h(capFirst(b.title.replace(/^Упражнение:\s*/i, '')))}</h3>` : ''}
           <p>${inline(b.task)}</p>
-          ${(b.criteria || []).length ? `<span class="label b-ex-sub">Самопроверка</span><div class="b-ex-list">${b.criteria.map((t, i) => checkRow(`${k}:${i}`, t)).join('')}</div>` : ''}</section>`;
+          ${(b.criteria || []).length ? `<span class="label b-ex-sub">Принято, если</span><div class="b-ex-list">${b.criteria.map((t, i) => checkRow(`${k}:${i}`, t)).join('')}</div>` : ''}</section>`;
       case 'quiz': {
         return `<section class="blk b-quiz" data-quiz="${bi}"><span class="label">Проверь себя</span><h3>${h(b.question)}</h3>
           <div class="b-opts">${(b.options || []).map((o, i) => `<button class="b-opt" data-opt="${i}">${inline(o)}</button>`).join('')}</div>
@@ -889,7 +889,7 @@ function buddyBlock() {
 /* ================= Экраны ученика ================= */
 
 function itemRow(l, ix) {
-  const meta = [l.day ? l.module : '', KIND[l.kind] !== 'Урок' ? KIND[l.kind] : '', l.duration_min ? l.duration_min + ' мин' : '', l.locked && !l.secret_id ? TIER[l.tier] : ''].filter(Boolean).join(' · ');
+  const meta = [l.day && l.module !== 'Интенсив' ? l.module : '', KIND[l.kind] !== 'Урок' ? KIND[l.kind] : '', l.duration_min ? l.duration_min + ' мин' : '', l.locked && !l.secret_id ? (l.date_locked && l.opens_at ? 'с ' + fmtOpens(l.opens_at).replace(/(,| в)? \d\d:\d\d$/, '') : TIER[l.tier]) : ''].filter(Boolean).join(' · ');
   return `<a class="item ${l.done ? 'done' : ''} ${l.locked ? 'locked' : ''}" href="#/lesson/${l.id}">
     <span class="item-ix num">${l.done ? ic.check : ix === null ? '•' : String(ix).padStart(2, '0')}</span>
     <span class="item-t"><b>${h(l.title)}</b>${meta ? `<span>${h(meta)}</span>` : ''}</span>
@@ -937,7 +937,7 @@ route(/^\/$/, async () => {
   if (days.length) {
     hero = `
       <section class="journey in" style="animation-delay:.06s">
-        <div class="journey-top"><span class="label">Интенсив · ${days.length} ${plural(days.length, 'вечер', 'вечера', 'вечеров')}</span><span class="label num">${doneAll}/${lessonsAll.length}</span></div>
+        <div class="journey-top"><span class="label">Интенсив · 3–9 января</span><span class="label num">${doneAll}/${lessonsAll.length}</span></div>
         ${journeyPath(days, current)}
         <div class="journey-day">
           <h1>${current ? 'Вечер ' + current : 'Вечер 0'}</h1>
@@ -946,7 +946,7 @@ route(/^\/$/, async () => {
         </div>
         ${next ? `
         <a class="next" href="#/lesson/${next.id}">
-          <span class="next-t"><span class="label">${S.lessons.some((l) => l.done) ? 'Дальше' : 'Начни отсюда'}${next.module && next.day ? ' · ' + h(next.module) : ''}</span><b>${h(next.title)}</b>${next.duration_min ? `<span class="num">${next.duration_min} мин</span>` : ''}</span>
+          <span class="next-t"><span class="label">${S.lessons.some((l) => l.done) ? 'Дальше' : 'Начни отсюда'}${next.module && next.day && next.module !== 'Интенсив' ? ' · ' + h(next.module) : ''}</span><b>${h(next.title)}</b>${next.duration_min ? `<span class="num">${next.duration_min} мин</span>` : ''}</span>
           <span class="arrow">${ic.arrow}</span>
         </a>` : blocked && (u.tier !== 'free' || (S.lessons.find((l) => l.day === firstLockedDay.day) || {}).tier === 'free') ? `
         <div class="next"><span class="next-t"><span class="label">Вечер ${firstLockedDay.day - 1} пройден</span><b>Вечер ${firstLockedDay.day} откроется ${(() => { const x = S.lessons.find((l) => l.day === firstLockedDay.day && l.opens_at); return x ? fmtOpens(x.opens_at) : 'в свой день'; })()}</b><span>Бот напишет, когда начнём</span></span></div>` : blocked ? `
@@ -1011,17 +1011,16 @@ function coursePreview() {
   const cast = ['tosha', 'karl', 'slop', 'valera', 'tik'];
   return `<section class="pv in">
     <div class="pv-glow"></div>
-    <span class="label">Точка роста · вся программа</span>
-    <h2 class="pv-h">От нуля до&nbsp;потока заказов</h2>
-    <p class="pv-sub">7 вечеров, 3–9 января. Каждый вечер одно задание на твоём проекте и моя проверка. На выходе услуга, цена, сайт с записью и 20 сообщений клиентам.</p>
-    <div class="pv-cast">${cast.map((w, i) => `<span class="pv-ch" style="--i:${i}">${av(w)}<b>${CAST[w].name}</b><small>${CAST[w].role}</small></span>`).join('')}</div>
-    <div class="pv-stats"><span><b class="num">${prog.length}</b>модуль</span><span><b class="num">${games}</b>${plural(games, 'игра', 'игры', 'игр')}</span><span><b class="num">${free}</b>${plural(free, 'урок', 'урока', 'уроков')} бесплатно</span></div>
+    <span class="label">Точка роста · 3–9 января</span>
+    <h2 class="pv-h">7 вечеров практики на&nbsp;твоём проекте</h2>
+    <p class="pv-sub">Каждый вечер одно задание и моя проверка. На выходе услуга, цена, сайт с записью и 20 сообщений клиентам.</p>
+    <div class="pv-stats"><span><b class="num">7</b>вечеров</span><span><b class="num">2</b>бесплатно</span><span><b class="num">20</b>сообщений клиентам</span></div>
     <ol class="pv-stages">${S.days.map((d) => {
-      const ls = prog.filter((l) => l.day === d.day), open = ls.some((l) => !l.locked);
+      const ls = S.lessons.filter((l) => l.day === d.day), open = ls.some((l) => !l.locked);
       return `<li class="${open ? 'open' : ''}"><span class="num">${d.day}</span><div><b>${h(d.title)}</b><small>${h(d.goal || '')}</small></div><em>${open ? 'Открыт' : ic.lock}</em></li>`;
     }).join('')}</ol>
     <a class="btn main full" href="#/tariffs">Билет от ${rub(PRICE.vip)}</a>
-    <p class="pv-note">${free ? `Первые ${free} ${plural(free, 'урок', 'урока', 'уроков')} — бесплатно. Начни прямо сейчас.` : 'Проверка заданий — с билетом.'}</p>
+    <p class="pv-note">Вечер 0 и первый вечер бесплатные. Проверка заданий — с билетом.</p>
   </section>`;
 }
 
@@ -1037,7 +1036,7 @@ function lessonPreview(l) {
       ${p.tasks.map((t) => `<div class="lpv-i"><i class="lpv-ic">${ic.check}</i><div><b>${h(capFirst(t.replace(/^(Упражнение|Спринт|Челлендж)[:\s]*/i, '') || t))}</b><small>Практика</small></div></div>`).join('')}
       ${p.prompts ? `<div class="lpv-i"><i class="lpv-ic">✦</i><div><b>${p.prompts} ${plural(p.prompts, 'готовый промпт', 'готовых промпта', 'готовых промптов')} для Claude</b><small>Скопировать и работать</small></div></div>` : ''}
     </div>
-    <div class="lpv-teaser" aria-hidden="true"><i></i><i></i><i></i><div class="lpv-lock">${ic.lock}<span>Откроется в ${need}</span></div></div>
+    <div class="lpv-teaser" aria-hidden="true"><i></i><i></i><i></i><div class="lpv-lock">${ic.lock}<span>Откроется с билетом</span></div></div>
   </section>`;
 }
 
@@ -1060,7 +1059,7 @@ route(/^\/course$/, async () => {
   const totalMin = S.lessons.reduce((a, l) => a + (l.duration_min || 0), 0);
 
   $app.innerHTML = `
-    <div class="page-h in"><span class="label num">${programLessons().length} ${plural(programLessons().length, 'урок', 'урока', 'уроков')} · ${available().length} открыто${totalMin ? ' · ' + Math.round(totalMin / 60) + ' ч' : ''}</span><h1 style="margin-top:12px">Курс</h1></div>
+    <div class="page-h in"><span class="label num">Интенсив · 3–9 января</span><h1 style="margin-top:12px">Программа</h1></div>
     ${isGuest() ? coursePreview() : ''}
     ${filters.length > 2 ? `<div class="seg in">${filters.map(([k, t, n]) => `<button data-f="${h(k)}" class="${k === courseFilter ? 'on' : ''}">${h(t)}<em>${n}</em></button>`).join('')}</div>` : ''}
     <div class="in" style="animation-delay:.08s">
@@ -1088,8 +1087,8 @@ route(/^\/lesson\/(\d+)$/, async (id) => {
   const after = pool.slice(idx + 1).find((x) => !x.locked);
   const backTo = l.secret_id ? '#/secret/' + l.secret_id : '#/course';
   const chips = [
-    l.day && `<span class="chip">Вечер ${l.day}</span>`,
-    l.module && `<span class="chip">${h(l.module)}</span>`,
+    (l.day || l.day === 0) && `<span class="chip">Вечер ${l.day}</span>`,
+    l.module && l.module !== 'Интенсив' && `<span class="chip">${h(l.module)}</span>`,
     l.kind !== 'lesson' && `<span class="chip">${KIND[l.kind]}</span>`,
     l.duration_min && `<span class="chip num">${l.duration_min} мин</span>`,
     l.tier !== 'free' && `<span class="chip acc">${TIER[l.tier]}</span>`,
