@@ -936,4 +936,4 @@ var t=document.querySelectorAll('[data-timer]');if(t.length){var end=new Date('2
 addEventListener('scroll',function(){var y=scrollY;if(h){h.classList.toggle('hide',y>ly&&y>300);}ly=y;
  if(t&&f){t.classList.toggle('on',f.getBoundingClientRect().top<innerHeight*1.1)}},{passive:true});
 if(t)t.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})});})();
-</script><script>(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'200px 0px'});document.querySelectorAll('main section,.h3,footer').forEach(function(el){io.observe(el)})})();</script><script src="/stat.js" defer></script></body></html>
+</script><script>(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'200px 0px'});document.querySelectorAll('main section,.h3,footer').forEach(function(el){io.observe(el)})})();</script><script src="/stat.js?v=1231" defer></script></body></html>
